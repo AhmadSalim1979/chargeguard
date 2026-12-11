@@ -1,6 +1,6 @@
 /* ChargeGuard V2 · product group behaviour (product.js). Needs cg2.js (CG2.onView, CG2.reduced).
    /product: hero deck enter, tour rail, chapter films, six interactive explainers.
-   /use-case/tms-eld-integration-chargeguard: the data-source map's staggered enter.
+   /how-chargeguard-gets-your-billing-data: the data-source map's staggered enter.
    Every explainer's markup is readable without JS; motion only runs under html.motion. */
 (function (w, d) {
   'use strict';
