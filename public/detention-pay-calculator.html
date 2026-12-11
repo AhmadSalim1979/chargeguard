@@ -1,14 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Detention & Accessorial Savings Calculator — ChargeGuard</title>
-  <meta name="description" content="Estimate what your fleet may be leaving uncollected in detention and accessorial charges, using real industry-average defaults from OOIDA and ATRI studies." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://chargeguard.net/detention-pay-calculator">
   <meta property="og:title" content="Detention & Accessorial Savings Calculator — ChargeGuard">
-  <meta property="og:description" content="Estimate what your fleet may be leaving uncollected in detention and accessorial charges, using real industry-average defaults from OOIDA and ATRI studies.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://chargeguard.net/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -17,175 +15,311 @@
   <meta property="og:url" content="https://chargeguard.net/detention-pay-calculator">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://chargeguard.net/assets/og-image.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
+  <meta name="description" content="Estimate the detention your trucks earn in a year and how much goes unpaid, from your own numbers. The $65 hourly rate is only an example: enter your contract's rate. An estimate, not a guarantee.">
+  <meta property="og:description" content="Estimate the detention your trucks earn in a year and how much goes unpaid, from your own numbers. The $65 hourly rate is only an example: enter your contract's rate. An estimate, not a guarantee.">
   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ChargeGuard",
+  "url": "https://chargeguard.net/",
+  "description": "ChargeGuard: freight billing and revenue tracking for small trucking carriers.",
+  "brand": { "@type": "Brand", "name": "ChargeGuard" },
+  "parentOrganization": { "@type": "Organization", "name": "Qiyadon", "url": "https://qiyadon.com/" }
+}
+</script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
   {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ChargeGuard",
-    "url": "https://chargeguard.net/",
-    "description": "ChargeGuard -- revenue assurance for small-to-midsize US trucking carriers, from the rate confirmation to reconciled payment.",
-    "brand": { "@type": "Brand", "name": "ChargeGuard" },
-    "parentOrganization": { "@type": "Organization", "name": "Qiyadon", "url": "https://qiyadon.com/" }
+   "@type": "Question",
+   "name": "How is this estimate calculated?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Trucks times average weekly detention hours times 52 weeks times your detention rate gives an estimate of the detention value for your fleet in a year, using your numbers. That figure times the share you enter gives an estimate of what you already collect; the difference is the estimated uncollected amount."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do the default numbers come from?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The $65/hour default rate is a hypothetical example: enter the detention rate in your own broker or shipper contract. The 45% default is our illustration. ATRI's 2024 study found 94.5% of fleets charge detention but fewer than 50% of those invoices are paid; enter your own share."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this specific to my actual contracts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. This calculator starts from an example rate and a general industry figure. Your own agreed detention rates and free-time terms vary by broker and shipper, which is why applying the right terms to each load matters."
+   }
   }
-  </script>
-  <script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2"></script>
-  <script defer src="/assets/utm-signup-passthrough.js"></script>
-  <script defer src="/assets/site.js"></script>
+ ]
+}
+</script>
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="preload" href="/assets/v2/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v2/fonts/plexmono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Progressive enhancement: .js when scripts run, .motion unless the visitor asks for reduced motion.
+   If the motion scripts never arrive, .motion is removed so every final state shows. */
+(function (d, w) {
+  var e = d.documentElement; e.classList.add('js');
+  if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) e.classList.add('motion');
+  setTimeout(function () { if (!w.__cgMotionReady) e.classList.remove('motion'); }, 3500);
+})(document, window);
+</script>
+<link rel="stylesheet" href="/assets/v2/cg2.css">
+<link rel="stylesheet" href="/assets/v2/pricing.css">
+<script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2" data-domains="chargeguard.net"></script>
+<script defer src="/assets/utm-signup-passthrough.js"></script>
+<script defer src="/assets/v2/cg2.js"></script>
+<script defer src="/assets/v2/pricing.js"></script>
 </head>
 <body>
-<header class="site-header" data-header>
-  <div class="nav-shell">
-    <a href="/" class="brand"><img src="/logo-mark.png" alt="ChargeGuard by Qiyadon" class="brand-mark-img"></a>
-    <nav class="nav-links" data-nav>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 14.5V2.5M4 3h7.5l-1.8 3 1.8 3H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 14 14"><path d="M1.5 7h10M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- nav: same markup as /assets/v2/nav.html -->
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="/product">Product</a>
+      <a class="nav__link" href="/pricing">Pricing</a>
+      <a class="nav__link" href="/guides">Guides</a>
+      <a class="nav__link" href="/faq">FAQ</a>
+      <a class="nav__link" href="/about">About</a>
     </nav>
-    <div class="nav-cta">
-      <a href="https://app.chargeguard.net/login" class="nav-signin">Sign In</a>
-      <a href="https://app.chargeguard.net/signup" class="btn btn-primary" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start Free Trial</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://app.chargeguard.net/login">Log in</a>
+      <a class="btn btn--primary btn--sm" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start a free trial</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul>
+      <div class="cta-row"><a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_menu_start_trial">Start a free trial</a></div>
+    </nav>
   </div>
 </header>
-<section id="intro" class="section-light"><div class="container narrow content-page">
-  <h1>Detention & Accessorial Savings Calculator</h1>
-  <p class="page-lede">As a trucking carrier owner or dispatcher, you may be leaving significant detention and accessorial charges uncollected. Use this calculator to estimate your potential savings based on industry averages and your own operational data. This is an estimate, not a guarantee, and is grounded in the latest detention time surveys from OOIDA and ATRI.</p>
-  
-</div></section>
-<section id="calculator" class="section section-white"><div class="container narrow">
-  <div class="claim-template-card" id="detention-calculator-card">
-    <h3>Estimate what you may be leaving uncollected</h3>
-    <p style="color:var(--slate-700); font-size:14.5px; margin:0 0 20px;">Enter your own numbers. The rate and collection-rate fields are pre-filled from real published industry data (cited below) -- change them to match your own operation.</p>
-    <form class="calc-form" style="display:flex; flex-direction:column; gap:16px; max-width:480px;">
-      <div class="form-row">
-        <label for="calc-trucks">Number of trucks</label>
-        <input type="number" id="calc-trucks" min="1" value="10">
+<main id="main">
+<!-- ================= HERO: the calculator is the page ================= -->
+<section class="dc-hero theme-dark lit" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="dc-hero__top">
+      <div>
+        <p class="eyebrow">Detention pay calculator</p>
+        <h1 class="t-display" id="hero-h">Detention billing calculator for carriers</h1>
       </div>
-      <div class="form-row">
-        <label for="calc-hours">Average detention hours per truck, per week</label>
-        <input type="number" id="calc-hours" min="0" step="0.5" value="3">
+      <div class="dc-hero__copy">
+        <p class="lead">Your own numbers in, a yearly estimate out: the detention your trucks earn and how much of it goes unpaid. An estimate, not a promise of what you will recover.</p>
+        <p class="dc-howlink"><a class="link" href="#method">How the estimate works</a></p>
       </div>
-      <div class="form-row">
-        <label for="calc-rate">Your detention rate ($/hour)</label>
-        <input type="number" id="calc-rate" min="0" step="1" value="45">
-        <span class="hint">Default: $45/hr -- the 2023 average for leased owner-operators per the OOIDA Foundation's 2023 Detention Time Survey. Use your own agreed rate if you know it.</span>
-      </div>
-      <div class="form-row">
-        <label for="calc-collection-rate">Share of eligible detention you currently invoice and get paid for (%)</label>
-        <input type="number" id="calc-collection-rate" min="0" max="100" step="1" value="45">
-        <span class="hint">Default: 45% -- ATRI's 2024 driver detention study found 94.5% of fleets charge detention fees, but fewer than 50% of those invoices are actually paid.</span>
-      </div>
-      <button type="button" class="btn btn-primary" id="calc-run-btn">Calculate</button>
-    </form>
-    <div id="calc-result" style="display:none; margin-top:22px; padding:20px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-sm);">
-      <p style="margin:0 0 6px; font-size:13px; color:var(--slate-700);">Estimated detention value your fleet may be eligible for, per year:</p>
-      <p style="margin:0 0 14px; font-size:26px; font-weight:800;" id="calc-eligible-value">$0</p>
-      <p style="margin:0 0 6px; font-size:13px; color:var(--slate-700);">Estimated amount currently going uncollected, per year:</p>
-      <p style="margin:0; font-size:26px; font-weight:800; color:var(--emerald-dark);" id="calc-uncollected-value">$0</p>
     </div>
-    <p class="hint" style="margin-top:16px;">This is an estimate based on the numbers you enter and the industry averages cited above -- not a guarantee of what any specific carrier will recover. Sources: OOIDA Foundation 2023 Detention Time Survey; ATRI 2024 driver detention study.</p>
+
+      <div class="cg-calc dc-tool" id="detention-calculator-card">
+    <form class="calc-form" novalidate>
+        <p class="dc-key"><span class="dc-kind dc-kind--you">Your numbers</span>Type your own fleet's figures. The values already filled in are examples.</p>
+        <div class="field">
+          <label for="calc-trucks">Number of trucks</label>
+          <div class="dc-input"><input type="number" id="calc-trucks" min="1" max="10000" step="1" value="10" inputmode="numeric" aria-describedby="calc-trucks-error"><span class="dc-unit" aria-hidden="true">trucks</span></div>
+          <p class="cg-field-error" id="calc-trucks-error"></p>
+        </div>
+        <div class="field">
+          <label for="calc-hours">Detention hours per truck, per week</label>
+          <div class="dc-input"><input type="number" id="calc-hours" min="0" max="168" step="0.5" value="3" inputmode="decimal" aria-describedby="calc-hours-error"><span class="dc-unit" aria-hidden="true">h / week</span></div>
+          <p class="cg-field-error" id="calc-hours-error"></p>
+        </div>
+        <div class="field">
+          <label for="calc-rate">Your detention rate ($/hour)</label>
+          <div class="dc-input dc-input--usd"><span class="dc-pre" aria-hidden="true">$</span><input type="number" id="calc-rate" min="0" max="1000" step="1" value="65" inputmode="decimal" aria-describedby="calc-rate-hint calc-rate-error"><span class="dc-unit" aria-hidden="true">/ hour</span></div>
+          <span class="hint" id="calc-rate-hint">Example: $65 an hour; enter your contract's rate.</span>
+          <p class="cg-field-error" id="calc-rate-error"></p>
+        </div>
+        <div class="field">
+          <label for="calc-collection-rate">Share of detention you invoice and get paid (%)</label>
+          <div class="dc-input"><input type="number" id="calc-collection-rate" min="0" max="100" step="1" value="45" inputmode="decimal" aria-describedby="calc-collection-rate-hint calc-collection-rate-error"><span class="dc-unit" aria-hidden="true">%</span></div>
+          <span class="dc-kind dc-kind--assume" aria-hidden="true">Assumption</span>
+          <span class="hint" id="calc-collection-rate-hint">Example: 45%, an illustration below ATRI's finding that fewer than half of detention invoices are paid. Enter your own share.</span>
+          <p class="cg-field-error" id="calc-collection-rate-error"></p>
+        </div>
+      <button type="submit" class="btn btn--ghost cg-send" id="calc-run-btn">Calculate my estimate</button>
+    </form>
+    <div id="calc-result" aria-live="polite" aria-atomic="true">
+      <div class="cg-result dc-out">
+        <div class="dc-out__main">
+          <p class="dc-kind dc-kind--est">Estimate · not a customer outcome</p>
+          <p class="t-label dc-out__k">Detention you may be owed, per year</p>
+          <div class="dc-roll"><p class="cg-figure dc-big num" id="calc-eligible-value">$101,400</p></div>
+          <p class="dc-formula" data-formula>10 trucks × 3 h a week × 52 weeks × $65 an hour</p>
+        </div>
+        <div class="dc-split" aria-hidden="true">
+          <div class="dc-split__bar"><span class="dc-split__paid" data-split></span></div>
+          <div class="dc-split__k"><span>Paid <b class="num" data-paid>45%</b></span><span>Unpaid <b class="num" data-unpaid>55%</b></span></div>
+        </div>
+        <div class="dc-out__un">
+          <p class="t-label dc-out__k">Going uncollected, per year</p>
+          <div class="dc-roll"><p class="cg-figure dc-mid num" id="calc-uncollected-value">$55,770</p></div>
+        </div>
+      </div>
+      <p class="dc-research"><span class="dc-kind dc-kind--research">Industry research</span>ATRI's 2024 driver detention study: 94.5% of fleets charge detention, but fewer than 50% of those invoices are paid. <a class="link" href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" rel="noopener">Source: ATRI</a></p>
+      <div class="cg-result__next">
+        <p>ChargeGuard bills detention from your drivers' taps and each broker's own terms. <a class="link" href="/product#detention">See how ChargeGuard bills it</a></p>
+        <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_page_cta" data-umami-event-page="detention-pay-calculator">Start a free trial<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+      </div>
   </div>
-</div></section>
+</section>
 <script>
 (function () {
+  var form = document.querySelector('#detention-calculator-card .calc-form');
   var btn = document.getElementById('calc-run-btn');
-  if (!btn) return;
-  btn.addEventListener('click', function () {
-    var trucks = parseFloat(document.getElementById('calc-trucks').value) || 0;
-    var hours = parseFloat(document.getElementById('calc-hours').value) || 0;
-    var rate = parseFloat(document.getElementById('calc-rate').value) || 0;
-    var collectionRate = parseFloat(document.getElementById('calc-collection-rate').value) || 0;
+  if (!form || !btn) return;
+  // each field: its id, its floor, its ceiling (the paid share only) and what to say when it is wrong
+  var fields = [
+    { id: 'calc-trucks', min: 1, max: 10000, msg: 'Enter 1 truck or more.', cap: 'Capped at 10,000 trucks.' },
+    { id: 'calc-hours', min: 0, max: 168, msg: 'Enter 0 hours or more.', cap: 'Capped at 168: a week has 168 hours.' },
+    { id: 'calc-rate', min: 0, max: 1000, msg: 'Enter a rate of $0 or more.', cap: 'Capped at $1,000 an hour.' },
+    { id: 'calc-collection-rate', min: 0, max: 100, msg: 'Enter a share from 0 to 100.', cap: 'Capped at 100%: a share runs from 0 to 100.' }
+  ];
+  function setError(f, text) {
+    var input = document.getElementById(f.id), out = document.getElementById(f.id + '-error');
+    out.textContent = text || '';
+    if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  function read(f) {
+    var input = document.getElementById(f.id);
+    var v = parseFloat(input.value);
+    if (input.value.trim() === '' || isNaN(v)) { setError(f, f.msg); return null; }
+    if (v < f.min) { setError(f, f.msg); return null; }
+    if (f.max !== undefined && v > f.max) {
+      // each field has a ceiling (very large or infinite entries included): capped, and the field says so
+      input.value = String(f.max);
+      setError(f, f.cap);
+      return f.max;
+    }
+    setError(f, '');
+    return v;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var vals = fields.map(read);
+    var bad = fields.filter(function (f, i) { return vals[i] === null; });
+    if (bad.length) { document.getElementById(bad[0].id).focus(); return; }
+    var trucks = vals[0], hours = vals[1], rate = vals[2], collectionRate = vals[3];
     var eligibleAnnual = trucks * hours * 52 * rate;
     var currentlyCollected = eligibleAnnual * (collectionRate / 100);
     var uncollected = Math.max(0, eligibleAnnual - currentlyCollected);
-    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function fmt(n) { return '$' + Math.max(0, Math.round(n)).toLocaleString('en-US'); }
     document.getElementById('calc-eligible-value').textContent = fmt(eligibleAnnual);
     document.getElementById('calc-uncollected-value').textContent = fmt(uncollected);
     document.getElementById('calc-result').style.display = 'block';
   });
 })();
 </script>
-<section id="faq" class="section section-light"><div class="container narrow section-head centered">
-  <h2>Common Questions</h2>
-</div>
-<div class="container narrow">
-  <div class="faq-list">
-      <details><summary>How is this estimate calculated?</summary><p>Trucks times average weekly detention hours times 52 weeks times your detention rate gives the total detention value your fleet is likely eligible for in a year. That figure times your current collection rate gives what you are likely already collecting; the difference is the estimated uncollected amount.</p></details>
-      <details><summary>Where do the default numbers come from?</summary><p>The $45/hour default rate comes from the OOIDA Foundation's 2023 Detention Time Survey (the average for leased owner-operators). The 45% default collection rate comes from the American Transportation Research Institute's 2024 driver detention study, which found 94.5% of fleets charge detention fees but fewer than 50% of those invoices are actually paid.</p></details>
-      <details><summary>Is this specific to my actual contracts?</summary><p>No -- this calculator uses general industry averages as a starting point. Your own agreed detention rates and free-time terms vary by broker and shipper, which is exactly why applying the correct terms to each specific claim matters.</p></details>
-  </div>
-</div></section>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How is this estimate calculated?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Trucks times average weekly detention hours times 52 weeks times your detention rate gives the total detention value your fleet is likely eligible for in a year. That figure times your current collection rate gives what you are likely already collecting; the difference is the estimated uncollected amount."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where do the default numbers come from?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The $45/hour default rate comes from the OOIDA Foundation's 2023 Detention Time Survey (the average for leased owner-operators). The 45% default collection rate comes from the American Transportation Research Institute's 2024 driver detention study, which found 94.5% of fleets charge detention fees but fewer than 50% of those invoices are actually paid."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is this specific to my actual contracts?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No -- this calculator uses general industry averages as a starting point. Your own agreed detention rates and free-time terms vary by broker and shipper, which is exactly why applying the correct terms to each specific claim matters."
-      }
-    }
-  ]
-}
-</script>
-<section id="cta-section" class="section section-dark"><div class="container narrow final-cta">
-  <h2>Stop Leaving Money on the Table</h2>
-  <p class="section-lede">Use ChargeGuard to apply your own actual terms to every claim, not a generic estimate.</p>
-  <a class="btn btn-primary" href="https://app.chargeguard.net/signup">Start Your 30-Day Free Trial</a>
-</div></section>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <img src="/logo-text-mark.png" alt="ChargeGuard by Qiyadon" class="footer-brand-img">
-        <p>ChargeGuard by Qiyadon -- revenue assurance for small-to-midsize US trucking carriers, from rate confirmation to reconciled payment.</p>
+<!-- ================= METHOD ================= -->
+<section class="section theme-light lit dc-method" id="method" aria-labelledby="method-h">
+  <div class="wrap dc-method__grid">
+    <div class="dc-method__copy">
+      <div class="section-head">
+        <h2 class="t-h2" id="method-h">How the detention estimate works</h2>
+        <p>Your own broker terms set what each load really earns, so the estimate is a starting point.</p>
       </div>
-      <div class="footer-spacer" aria-hidden="true"></div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-of-service">Terms of Service</a>
-        <a href="/cancellation-refund-policy">Cancellation & Refund Policy</a>
-        <a href="/ownership-statement">Ownership Statement</a>
-      </div>
+      <ol class="dc-steps">
+        <li><span class="dc-steps__name">Detention your fleet may be owed</span><p class="dc-steps__f">Trucks × weekly detention hours × 52 × your rate.</p></li>
+        <li><span class="dc-steps__name">The part going uncollected</span><p class="dc-steps__f">That figure less the share you already invoice and get paid.</p></li>
+      </ol>
+      <p class="dc-sources">Defaults: $65 an hour is a hypothetical example; enter the detention rate in your own broker or shipper contract. 45% is an example we chose, below ATRI's 'fewer than half'. It is not a measured figure.</p>
+      <a class="link" href="/detention-pay-rates-owner-operators-small-fleets">How to read the detention rate in your contract</a>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Qiyadon. ChargeGuard -- revenue assurance for small carriers.</span>
+    <div class="dc-faq">
+      <div class="dc-faq__item"><h3>How is this estimate calculated?</h3><p>Trucks times average weekly detention hours times 52 weeks times your detention rate gives an estimate of the detention value for your fleet in a year, using your numbers. That figure times the share you enter gives an estimate of what you already collect; the difference is the estimated uncollected amount.</p></div>
+      <div class="dc-faq__item"><h3>Where do the default numbers come from?</h3><p>The $65/hour default rate is a hypothetical example: enter the detention rate in your own broker or shipper contract. The 45% default is our illustration. ATRI's 2024 study found 94.5% of fleets charge detention but fewer than 50% of those invoices are paid; enter your own share.</p></div>
+      <div class="dc-faq__item"><h3>Is this specific to my actual contracts?</h3><p>No. This calculator starts from an example rate and a general industry figure. Your own agreed detention rates and free-time terms vary by broker and shipper, which is why applying the right terms to each load matters.</p></div>
+    </div>
+    <div class="pr-charges dc-charges">
+      <p class="pr-charges__k">Detention is one line on the load. ChargeGuard tracks each of these:</p>
+      <ul class="pr-charges__list"><li>Linehaul</li><li>Fuel surcharge</li><li>Detention</li><li>Layover</li><li>TONU</li><li>Lumper</li><li>Short pay</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="section theme-dark lit edge-top pr-close" id="close" aria-labelledby="close-h">
+  <div class="wrap pr-close__grid">
+    <div>
+      <h2 class="t-h2" id="close-h">Try ChargeGuard on your next load</h2>
+      <p class="lead">30-day free trial with no card and no automatic charge. Plans from $17 a month after that.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_page_cta" data-umami-event-page="detention-pay-calculator">Start a free trial<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="/pricing">See pricing</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79" loading="lazy"></a>
+        <p>Freight billing and revenue tracking for small trucking carriers. It doesn't dispatch loads.</p>
+      </div>
+      <nav aria-labelledby="ft-product"><h2 id="ft-product">Product</h2><ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/detention-pay-calculator">Detention pay calculator</a></li>
+        <li><a href="/diagnostic">Revenue leak diagnostic</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-guides"><h2 id="ft-guides">Guides</h2><ul>
+        <li><a href="/guides">All guides</a></li>
+        <li><a href="/how-to-file-a-detention-claim">Filing a detention claim</a></li>
+        <li><a href="/how-to-avoid-detention-claim-disputes">Avoiding detention disputes</a></li>
+        <li><a href="/layover-vs-tonu-vs-lumper-fees">Layover, TONU and lumper fees</a></li>
+        <li><a href="/why-detention-terms-vary-by-broker">Why terms vary by broker</a></li>
+        <li><a href="/detention-pay-rates-owner-operators-small-fleets">Detention pay rates</a></li>
+        <li><a href="/content/why-carriers-dont-collect-detention-pay">Why detention goes uncollected</a></li>
+        <li><a href="/compare/chargeguard-vs-manual-spreadsheet-tracking">ChargeGuard and spreadsheets</a></li>
+        <li><a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard gets your data</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/ownership-statement">Ownership statement</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Qiyadon</span>
+      <ul>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms-of-service">Terms of service</a></li>
+        <li><a href="/cancellation-refund-policy">Cancellation and refunds</a></li>
+      </ul>
     </div>
   </div>
 </footer>

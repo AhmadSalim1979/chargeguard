@@ -1,0 +1,372 @@
+/* ChargeGuard V2 · homepage layout (hero diagram, story stage, closing).
+   Shared components live in cg2.css. */
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding-block: clamp(28px, 4.6vh, 60px) clamp(32px, 4vh, 48px); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr); grid-template-areas: "copy stage" "five five"; column-gap: clamp(32px, 4vw, 64px); align-items: center; }
+.hero__copy { grid-area: copy; }
+.hero__stage { grid-area: stage; }
+.hero__five { grid-area: five; }
+.hero .t-display { font-size: clamp(2.5rem, 1.45rem + 3.3vw, 4.125rem); }
+.hero__copy { display: grid; gap: 22px; max-width: 580px; }
+.hero__copy .eyebrow { color: var(--ink-2); }
+.hero__copy .lead { max-width: 30em; }
+.hero__copy .cta-row { margin-top: 4px; }
+.hero__stage { position: relative; margin: 0; }
+.hero__stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin-bottom: 14px; }
+
+.hd {
+  display: grid; grid-template-columns: minmax(0, 272px) minmax(0, 1fr);
+  grid-template-areas: "docs ledger" "clock ledger"; gap: 22px 24px; align-items: start;
+}
+.hd__docs { grid-area: docs; position: relative; perspective: 1400px; }
+.hd .doc { padding: 13px 15px 14px; }
+.hd .doc__name { font-size: .9375rem; }
+.hd .fields { margin-top: 8px; }
+.hd .field { padding: 5px 8px; }
+.hd .field dt { font-size: .8125rem; }
+.hd .field dd { font-size: .875rem; }
+.hd .stamp { margin-top: 8px; padding: 5px 10px 5px 7px; font-size: .75rem; }
+.hd-contract { width: 88%; transform: rotateY(6deg) rotateZ(-1.6deg); transform-origin: 100% 50%; }
+.hd-ratecon { width: 88%; margin: -10px 0 0 12%; transform: rotateY(6deg) rotateZ(1.2deg); transform-origin: 100% 50%; z-index: 1; }
+.hd-clock { grid-area: clock; display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 16px; }
+.hd-clock .clock { max-width: 140px; }
+.hd-ledger { grid-area: ledger; align-self: center; transform: perspective(1600px) rotateY(-4deg); transform-origin: 0 50%; }
+.hd-ledger .flag { margin-top: 12px; }
+.fly { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.chip {
+  position: absolute; left: 0; top: 0; padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+  font-family: var(--mono); font-size: .8125rem; font-weight: 500; color: #fff; background: #283149;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 8px 14px 24px -8px rgba(0,0,0,.6); opacity: 0;
+}
+
+.hero__five { margin-top: clamp(28px, 4.4vh, 48px); }
+.hero__five-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px; color: var(--ink-2); font-size: var(--t-small); }
+.hero__five-title b { font-weight: 600; color: var(--ink); }
+.hero__five-title .dtag { margin-left: auto; }
+
+/* ---------- Story ---------- */
+.story { padding-block: clamp(64px, 9vw, 120px) clamp(48px, 7vw, 104px); }
+.story__grid { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: clamp(28px, 3.4vw, 48px); }
+.rail { grid-column: 1; grid-row: 1; }
+.story__chapters { grid-column: 2; grid-row: 1; }
+.stage-col { display: none; }
+.chap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-block: clamp(48px, 6vw, 80px); }
+.chap + .chap { border-top: 1px solid var(--line); }
+.chap__copy { display: grid; gap: 18px; max-width: 34rem; }
+.chap__copy .prose { font-size: 1.0625rem; }
+.chap__note { font-size: var(--t-small); color: var(--ink-3); }
+.chap__fig { position: relative; display: grid; gap: 14px; margin: 0; }
+.chap__fig > .dtag { justify-self: start; }
+.doc--contract, .doc--ratecon { max-width: 420px; }
+.doc__sum { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding: 10px 9px 0; border-top: 1px solid var(--pline-2); font-weight: 620; }
+.doc__sum b { font-family: var(--display); font-weight: 640; font-stretch: 88%; font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.pill--paper { color: var(--paper-ink-2); background: #fff; box-shadow: inset 0 0 0 1px var(--pline-2); }
+
+/* "What most carriers see" */
+.seen { max-width: 420px; padding: 18px 20px 10px; }
+.seen__title { font-family: var(--mono); font-size: .75rem; color: var(--ink-3); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.seen__five > div { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; color: var(--ink-3); }
+.seen__five > div + div { border-top: 1px solid rgba(255,255,255,.05); }
+.seen__five dd { font-variant-numeric: tabular-nums; }
+.seen__five .nt { font-style: italic; font-size: .875rem; }
+.seen__five .is-on { color: var(--ink); font-weight: 600; }
+.seen__five .is-on dd { font-family: var(--display); font-size: 1.375rem; font-stretch: 88%; }
+
+/* Full ledger and payment */
+.pay { display: grid; gap: 16px; }
+.pay .remit { max-width: 460px; }
+.ledger__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
+.ledger__five { margin-top: 6px; padding-left: 20px; border-left: 1px solid var(--line); }
+.ledger__five .lrow { color: var(--ink); font-weight: 560; }
+.ledger--full .ledger__state > .pill:not(:last-child) { display: none; }
+.hd-ledger .ledger__state > .pill:not(:last-child) { opacity: 0; }
+
+/* ---------- Desktop with motion: sticky ledger stage + workflow rail ---------- */
+@media (min-width: 1024px) {
+  html.motion { scroll-behavior: smooth; }
+  html.motion .story__grid { grid-template-columns: 128px minmax(0, 380px) minmax(0, 1fr); }
+  html.motion .stage-col { display: block; grid-column: 3; grid-row: 1; }
+  html.motion .chap { display: flex; flex-direction: column; justify-content: center; min-height: 88vh; padding-block: 48px; border-top: 0; }
+  html.motion .chap:first-child { min-height: 80vh; }
+  html.motion .chap--long { min-height: 175vh; justify-content: flex-start; }
+  html.motion .chap--long .chap__copy { position: sticky; top: calc(var(--nav-h) + 9vh); }
+  html.motion .chap:last-child { min-height: 100vh; }
+  html.motion .chap__fig { display: none; }
+  .stage { position: sticky; top: max(calc(var(--nav-h) + 8px), calc(var(--nav-h) + (100vh - var(--nav-h) - 700px) / 2)); height: 700px; transform: scale(var(--k, 1)); transform-origin: 0 0; width: calc(100% / var(--k, 1)); }
+  .stage__tag { position: absolute; left: 0; top: 0; }
+  .stage__work { position: absolute; left: 0; right: 0; top: 40px; height: 360px; }
+  .stage__work > * { position: absolute; }
+  .stage__record { position: absolute; left: 0; right: 0; top: 420px; }
+  .stage .scatter { inset: 0 0 -280px 0; min-height: 0; }
+  .stage .frag { width: min(270px, 46%); padding: 15px 17px 16px; }
+  .stage .frag p { font-size: .9375rem; }
+  .stage .f-a { left: 2%; top: 4%; }
+  .stage .f-b { right: 0; top: 18%; }
+  .stage .f-c { left: 8%; top: 50%; bottom: auto; }
+  .stage .f-d { right: 6%; top: 70%; bottom: auto; }
+  .stage .doc--contract { left: 0; top: 0; width: 50%; }
+  .stage .doc--ratecon { right: 0; top: 30px; width: 47%; }
+  .stage .doc--contract, .stage .doc--ratecon { padding: 14px 16px 16px; }
+  .stage .doc__lines { margin: 10px 0 4px; }
+  .stage .taps { left: 0; right: 0; top: 60px; }
+  .stage .tap { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 14px; }
+  .stage .tap__photo { width: 104px; height: 104px; }
+  .stage .tap__t { font-size: 2rem; }
+  .stage .dwell { height: 40px; line-height: 40px; font-size: .8125rem; }
+  .stage .dock { left: 0; right: 0; top: 0; grid-template-columns: 340px minmax(0, 1fr); gap: 32px; }
+  .stage .dock .clock { max-width: 340px; }
+  .stage .invoice { left: 3%; right: 3%; top: 0; padding: 16px 20px; }
+  .stage .invoice .iline { padding: 7px 0; }
+  .stage .remit { right: 0; top: 150px; width: 64%; box-shadow: inset 1px 1px 0 rgba(255,255,255,.13), inset 0 0 0 1px rgba(255,255,255,.08), 0 -2px 0 rgba(0,0,0,.2), 0 30px 60px -20px rgba(0,0,0,.9); }
+  .stage .ledger--full .ledger__state > .pill { display: inline-flex; }
+  .st-link { position: absolute; width: 0; border-left: 2px dashed var(--ink-3); }
+  .st-link::after { content: ""; position: absolute; left: -5px; bottom: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .stage .lrow { padding: 8px 0; font-size: .9375rem; }
+  .stage .ledger__five .cell .v { font-family: var(--display); font-stretch: 88%; font-size: 1.125rem; font-weight: 640; }
+}
+
+/* Desktop without motion (no JS, or reduced motion): designed two-column chapters */
+@media (min-width: 1024px) {
+  html:not(.motion) .chap { min-height: 0; }
+}
+
+/* ---------- Closing: the short-paid load resolves, then the decision ---------- */
+.close { position: relative; padding-block: clamp(72px, 9vw, 128px) clamp(40px, 5vw, 64px); }
+.close__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+.close__copy { display: grid; gap: 22px; justify-items: start; }
+.close__copy .lead { max-width: 32em; }
+.close__fig { display: grid; gap: 14px; margin: 0; }
+.close__rec { padding: 20px 22px 22px; }
+.close__rec .ledger__state > .pill svg { width: 12px; height: 12px; }
+.close__st-paid { color: #0f1524; background: #e9edf4; }
+.close__log { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
+.close__log li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 11px 0; font-size: .9375rem; color: var(--ink-2); }
+.close__log li + li { border-top: 1px solid rgba(255,255,255,.05); }
+.close__log time { font-family: var(--mono); font-size: .75rem; color: var(--ink-3); }
+.close__log b { font-weight: 600; color: var(--ink); }
+.close__log li:first-child b { color: var(--red-hi); }
+.close__sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line-2); }
+.close__sum > div { display: grid; gap: 4px; align-content: start; }
+.close__sum > div > span { font-size: .8125rem; color: var(--ink-3); }
+.close__sum b { font-family: var(--display); font-weight: 620; font-stretch: 88%; font-size: 1.375rem; letter-spacing: -.02em; line-height: 1.1; }
+.close__out b { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); }
+.close__roll { position: relative; display: block; overflow: hidden; }
+.close__old, .close__new { display: block; }
+.close__old { position: absolute; left: 0; top: 0; color: var(--red-hi); transform: translateY(-105%); opacity: 0; }
+.close__more { margin-top: clamp(56px, 7vw, 96px); display: grid; gap: 14px; }
+.close__plans-h { padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--ink-3); }
+.close__plans-h b { font-weight: 600; color: var(--ink-2); }
+.close__plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+.close__plans li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n p" "t p"; align-items: center; gap: 0 10px; padding: 10px 18px 10px 0; }
+.close__plans li + li { padding-left: 18px; border-left: 1px solid var(--line); }
+.close__plans span { grid-area: n; font-weight: 600; font-size: .9375rem; color: var(--ink); }
+.close__plans small { grid-area: t; font-family: var(--mono); font-size: .75rem; color: var(--ink-3); }
+.close__plans b, .close__plans .link { grid-area: p; font-family: var(--display); font-weight: 620; font-stretch: 88%; font-size: 1.5rem; letter-spacing: -.02em; }
+.close__plans .link { font-size: 1rem; font-family: var(--sans); font-stretch: 100%; letter-spacing: 0; display: inline-flex; align-items: center; min-height: 44px; }
+.close__calc { font-size: var(--t-small); color: var(--ink-2); }
+.close__calc .link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* The closing moment (home.js adds .is-pre, then removes it once in view): the log fills in,
+   the short-paid flag gives way to "Paid in full", and Outstanding rolls from $100.75 to $0.00. */
+html.motion .close__fig.is-pre .close__log li { opacity: 0; transform: translateY(8px); }
+html.motion .close__fig .close__log li { transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+html.motion .close__fig .close__log li:nth-child(2) { transition-delay: 420ms; }
+html.motion .close__fig .close__log li:nth-child(3) { transition-delay: 840ms; }
+.close__st-short, .close__st-paid { transition: opacity 260ms var(--ease-out) 1300ms; }
+.close__st-short { opacity: 0; }
+html.motion .close__fig.is-pre .close__st-short { opacity: 1; transition-delay: 0s; }
+html.motion .close__fig.is-pre .close__st-paid { opacity: 0; transition-delay: 0s; }
+html.motion .close__fig .close__old, html.motion .close__fig .close__new { transition: transform 420ms var(--ease-out) 1300ms, opacity 280ms var(--ease-out) 1300ms; }
+html.motion .close__fig.is-pre .close__old { transform: none; opacity: 1; transition: none; }
+html.motion .close__fig.is-pre .close__new { transform: translateY(105%); opacity: 0; transition: none; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1023px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "five" "stage"; row-gap: 40px; }
+  .hero__copy { max-width: 640px; }
+  .hd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "docs docs" "clock ledger"; max-width: 760px; }
+  .hd__docs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .hd-contract, .hd-ratecon { width: auto; margin: 0; }
+  .hd-ledger { transform: none; }
+  .hd-clock { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hd-clock .clock-read { justify-items: center; }
+  .story__grid { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .story__chapters { grid-column: 1; }
+  .chap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .close__grid { grid-template-columns: minmax(0, 1fr); }
+  .close__fig { max-width: 560px; }
+  .close__plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .close__plans li, .close__plans li + li { padding: 10px 14px 10px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .close__plans li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+  .hero__five-title .dtag { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .close__log li { grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 10px; font-size: .875rem; }
+  .close__sum b { font-size: 1.125rem; }
+  .close__out b { font-size: 1.75rem; }
+  .close__copy .cta-row { width: 100%; }
+  .close__copy .cta-row .btn { flex: 1 1 100%; }
+  /* Phone hero: the five numbers as a compact grid, so Outstanding is in the first screen */
+  .hero { padding-top: 20px; }
+  .hero__grid { row-gap: 22px; }
+  .hero__copy { gap: 14px; }
+  .hero__copy .cta-row { margin-top: 2px; }
+  .hero__copy .cta-row .btn { flex: 1 1 100%; }
+  .hero__copy .cta-row .btn--ghost { flex: 1 1 100%; min-height: 44px; }
+  .hero .facts { font-size: .8125rem; gap: 4px 14px; }
+  .hero__five { margin-top: 0; }
+  .hero__five-title { margin-bottom: 8px; font-size: .8125rem; }
+  .hero__five-title .dtag { display: none; }
+  .hero .five { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+  .hero .five__item, .hero .five__item + .five__item { display: block; padding: 8px 10px 8px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .hero .five__item:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+  .hero .five__k { font-size: .8125rem; font-weight: 500; color: var(--ink-2); }
+  .hero .five__v { margin-top: 2px; font-size: 1.25rem; text-align: left; }
+  .hero .five__s { display: none; }
+  .hero .five__item.five__item--out { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: 10px 12px; margin-top: 4px; border: 0; border-radius: 10px; background: rgba(208, 18, 29, .12); box-shadow: inset 0 0 0 1px rgba(255, 97, 104, .35); }
+  .hero .five__item--out::before { display: none; }
+  .hero .five__item--out .five__k { font-size: .9375rem; font-weight: 600; color: var(--red-hi); }
+  .hero .five__item--out .five__s { display: block; grid-column: 1; margin: 0; font-size: .75rem; color: var(--ink-2); }
+  .hero .five__item--out .five__v { grid-column: 2; grid-row: 1 / span 2; font-size: 1.75rem; }
+  .hd { grid-template-columns: minmax(0, 1fr); grid-template-areas: "docs" "clock" "ledger"; gap: 16px; }
+  .hd__docs { gap: 10px; }
+  .hd .doc { padding: 11px 11px 12px; }
+  .hd .doc__kind { font-size: .75rem; }
+  .hd .field { flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 6px; }
+  .hd-contract { transform: rotateZ(-1.2deg); }
+  .hd-ratecon { transform: rotateZ(1.2deg); }
+  .hd-clock { grid-template-columns: 128px minmax(0, 1fr); justify-items: start; text-align: left; }
+  .hd-clock .clock { max-width: 128px; }
+  .hd-clock .clock-read { justify-items: start; }
+  .dock { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; }
+  .dock .clock { max-width: 260px; }
+  .dock__side { width: 100%; }
+  .scatter { min-height: 430px; }
+  .frag { width: min(230px, 66%); }
+  .f-a { left: 0; top: 0; }
+  .f-b { right: 0; top: 24%; }
+  .f-c { left: 2%; bottom: 20%; }
+  .f-d { right: 0; bottom: 0; }
+  .taps { grid-template-columns: minmax(0, 1fr); }
+  .ledger__body { grid-template-columns: minmax(0, 1fr); }
+  .ledger__five { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-2); margin-top: 4px; }
+  .ledger__head { flex-wrap: wrap; }
+  .ledger { padding: 16px; }
+  .invoice { padding: 16px; }
+  .attach li { font-size: .75rem; }
+}
+
+/* ---------- Motion start states (only with html.motion; home.js takes over at once) ---------- */
+html.motion .hd [data-b="contract"], html.motion .hd [data-b="ratecon"], html.motion .hd [data-b="clock"],
+html.motion .hd [data-b="stamp"], html.motion .hd [data-b="flag"], html.motion .hd .hl { opacity: 0; }
+html.motion .hd .cell .v { opacity: 0; }
+html.motion .hd .cell .ph { visibility: visible; }
+html.motion .hd .ledger__state > .pill { opacity: 0; }
+html.motion .hd .ledger__state > .pill:first-child { opacity: 1; }
+html.motion .hero .five__item { --on: 0; }
+.is-free .clock-read__usd { color: var(--ink-3); }
+
+/* ---------- Small desktop, 1024–1279: diagram rows re-stack; the rail gives its width to the stage ---------- */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .hd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "docs docs" "clock ledger"; }
+  .hd__docs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .hd-contract, .hd-ratecon { width: auto; margin: 0; }
+  .hd-clock { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hd-clock .clock-read { justify-items: center; }
+  html.motion .story__grid { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+  html.motion .rail { display: none; }
+  html.motion .story__chapters { grid-column: 1; }
+  html.motion .stage-col { grid-column: 2; }
+  .stage .dock { grid-template-columns: 250px minmax(0, 1fr); gap: 24px; }
+  .stage .dock .clock { max-width: 250px; }
+}
+@media (max-width: 640px) { .hd-clock .clock-read { min-width: 0; } }
+@media (max-width: 360px) { .hd-clock { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; } .hd-clock .clock { max-width: 104px; } }
+
+/* integration fix 2026-12-11: closing shows an open claim, not a recovered one (no outcome claims) */
+.close__open { color: var(--red-hi); }
+
+/* ===================== V2.1 (2026-12-11): phone story, readability, films ===================== */
+/* Phones: the hero diagram's documents and clock are visible from the start (home.js only adds the
+   reading marks and fills the ledger), so there is no blank block waiting to fade in. */
+@media (max-width: 1023px) {
+  html.motion .hd [data-b="contract"], html.motion .hd [data-b="ratecon"], html.motion .hd [data-b="clock"] { opacity: 1; }
+}
+@media (max-width: 640px) {
+  /* Readability: secondary text ≥ 14 px, labels ≥ 13 px. Spacing is taken back elsewhere so the
+     first phone screen still holds the headline, the trial button, the reassurance and $100.75. */
+  .hero .facts { font-size: .875rem; gap: 2px 14px; }
+  .hero__five-title { font-size: .875rem; margin-bottom: 6px; }
+  .hero .five__k { font-size: .875rem; }
+  .hero .five__item, .hero .five__item + .five__item { padding-top: 7px; padding-bottom: 7px; }
+  .hero .five__item--out .five__s { font-size: .8125rem; }
+  .hero__copy { gap: 12px; }
+  .hero__grid { row-gap: 18px; }
+
+  /* Hero diagram, compact: documents in one short row, the clock beside its readout, then the record */
+  .hd { gap: 12px; }
+  .hd .doc { padding: 10px 10px 11px; }
+  .hd .doc__name { font-size: .875rem; }
+  .hd .fields { margin-top: 6px; }
+  .hd .field { padding: 3px 6px; }
+  .hd .field dt, .hd .field dd { font-size: .875rem; }
+  .hd .stamp { margin-top: 6px; font-size: .8125rem; }
+  .hd-clock { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+  .hd-clock .clock { max-width: 112px; }
+  .hd-ledger .lrow { padding: 6px 0; }
+  .hd-ledger .ledger__head { padding-bottom: 8px; }
+  .hd-ledger .flag { margin-top: 8px; }
+
+  /* Story: each chapter's words sit right above their picture, with less air between chapters */
+  .chap { gap: 18px; padding-block: 36px; }
+  .chap__copy { gap: 12px; }
+  .chap__fig { gap: 10px; }
+  /* The four scattered papers: a tight 2 × 2 pile instead of a 430 px tall scatter */
+  .scatter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 10px; min-height: 0; padding: 4px 2px 8px; }
+  .scatter .frag { position: relative; inset: auto; width: auto; padding: 11px 12px 12px; }
+  .scatter .frag p { font-size: .875rem; }
+  .scatter .frag--note .hand { font-size: 1rem; }
+  .scatter .f-a { transform: rotate(-2deg); } .scatter .f-b { transform: rotate(2deg); margin-top: 10px; }
+  .scatter .f-c { transform: rotate(1.5deg); } .scatter .f-d { transform: rotate(-1.5deg); margin-top: 6px; }
+  .frag--csv code { white-space: normal; }
+  .seen { padding: 14px 16px 6px; }
+  .seen__five > div { padding: 8px 0; }
+  .dock .clock { max-width: 220px; }
+  .compare > div { padding: 10px 0; }
+  .field dt, .field dd, .field--quiet dd { font-size: .875rem; }
+  .stamp { font-size: .875rem; }
+  .attach li { font-size: .875rem; height: auto; min-height: 30px; }
+  .close__sum > div > span { font-size: .875rem; }
+  .close__log time { font-size: .8125rem; }
+}
+/* Mono labels: 13 px wherever they carry meaning (workflow tags, ledger notes, document file names) */
+.lrow em, .iline em, .tap__m, .remit__file, .frag__where, .dtag, .rtag, .clock-read__now, .ledger__title span, .seen__title { font-size: .8125rem; }
+@media (max-width: 360px) {
+  .hd-clock { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; } .hd-clock .clock { max-width: 96px; }
+  .hd__docs { gap: 8px; }
+}
+/* The section's "Real ChargeGuard screens" tag inherited the 20 px lead size; it is a label */
+#real-app .section-head > .rtag { font-size: .8125rem; }
+#real-app .section-head { margin-bottom: clamp(28px, 3vw, 40px); }
+@media (max-width: 640px) {
+  .hero .five__item--out .five__s { font-size: .875rem; }
+  .hd .stamp { font-size: .875rem; }
+}
+/* The closing button's longer label may wrap on the narrowest phones instead of widening the page */
+.close__copy { min-width: 0; }
+@media (max-width: 400px) { .close__copy .cta-row .btn { white-space: normal; text-align: center; padding-inline: 16px; } }
+@media (max-width: 359px) { .film__bar .film__time { display: none; } .film__seek { min-width: 40px; } }
+.film__bar { min-width: 0; } .film__bar > * { flex-shrink: 0; } .film__bar .film__seek { flex-shrink: 1; }
+/* Reading marks start slightly enlarged; never let them widen the page (200 % zoom reflow) */
+.hero { overflow-x: clip; }
+
+/* V2.1 review fix: "Your first load" steps under the closing CTA (what one real load takes) */
+.close__first { list-style: none; margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.08); display: grid; gap: 10px; max-width: 34rem; }
+.close__first li { display: grid; grid-template-columns: 1.75rem minmax(0,1fr); align-items: baseline; font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
+.close__first b { font-family: var(--mono, "IBM Plex Mono", monospace); font-size: .8125rem; color: var(--red-hi); font-weight: 500; }
+
+/* V2.1 review fix M2: the hero clock readout must not be clipped by its 1fr column */
+.hd-clock .clock-read { min-width: 0; }

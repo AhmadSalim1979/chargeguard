@@ -1,0 +1,334 @@
+/* ==========================================================================
+   ChargeGuard V2 · legal pages, pilot/utility flows, internal sales hub (legalflows.css)
+   Pages: privacy-policy, terms-of-service, cancellation-refund-policy, ownership-statement
+          (body.lf-page--legal); pilot-application, pilot-environment-intake,
+          pilot-readiness-assessment, pilot-readiness-followup, nurture-unsubscribe
+          (body.lf-page--flow); sales-onboarding (body.cg-internal).
+   Restyle only: legal text, form markup and page scripts are unchanged. The classes the
+   page scripts write (.form-status, .form-status.error, .btn-primary, .diag-*, .waitlist-*,
+   .page-lede) are styled here so no script needs a change.
+   Motion: legal pages have hover states only. Flows: the form sheet enters once, the
+   answer marks and the progress bar give feedback. Nothing loops.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- shared */
+.lf-page main { display: block; }
+.lf-page .kicker { margin-bottom: var(--s-4); }
+
+/* ---------------------------------------------------------------- 1 · legal: cover */
+.lf-cover { position: relative; padding-block: clamp(36px, 4.5vw, 64px) clamp(32px, 3.6vw, 52px); border-bottom: 1px solid var(--line); }
+.lf-cover__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-6) clamp(32px, 5vw, 80px); align-items: end; }
+.lf-cover h1 { font-size: var(--t-h2); font-weight: 650; font-stretch: 88%; letter-spacing: -.028em; line-height: 1.04; max-width: 16ch; }
+.lf-cover__meta { margin-top: var(--s-4); font-family: var(--mono); font-weight: 500; font-size: var(--t-label); color: var(--ink-3); }
+.lf-cover__text > .lf-cover__meta:first-child { margin: 0 0 var(--s-4); }
+.lf-cover__lead { margin-top: var(--s-5); max-width: 40rem; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); }
+
+/* the four legal documents as one set */
+.lf-set ul { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.lf-set li { border-bottom: 1px solid var(--line); }
+.lf-set a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px;
+  font-size: var(--t-small); color: var(--ink-3); text-decoration: none;
+  transition: color var(--d-micro) var(--ease-out);
+}
+.lf-set a::after { content: ""; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .6; flex: none; margin-right: 4px; }
+.lf-set a:hover { color: #fff; }
+.lf-set a[aria-current="page"] { color: #fff; font-weight: 600; }
+.lf-set a[aria-current="page"]::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--red-logo); transform: none; opacity: 1; }
+
+/* ---------------------------------------------------------------- 2 · legal: the document */
+.lf-doc { padding-block: clamp(40px, 5vw, 72px) clamp(72px, 9vw, 120px); }
+.lf-doc__grid { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.lf-index { position: sticky; top: calc(var(--nav-h) + 32px); max-height: calc(100vh - var(--nav-h) - 56px); overflow-y: auto; padding-right: 4px; }
+.lf-index__title, .lf-jump summary { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-weight: 500; font-size: var(--t-label); color: var(--paper-ink-3); }
+.lf-index__title span, .lf-jump summary span { color: var(--paper-ink-3); }
+.lf-index ol, .lf-jump ol { list-style: none; margin: var(--s-3) 0 0; padding: 0; border-left: 1px solid var(--pline-2); }
+.lf-index a, .lf-jump a {
+  position: relative; display: block; padding: 7px 0 7px 16px; font-size: .9375rem; line-height: 1.35;
+  color: var(--paper-ink-2); text-decoration: none; transition: color var(--d-micro) var(--ease-out);
+}
+.lf-index a:hover, .lf-jump a:hover { color: var(--paper-ink); }
+.lf-index a[aria-current="true"] { color: var(--paper-ink); font-weight: 600; }
+.lf-index a[aria-current="true"]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--red); }
+.lf-jump { display: none; }
+
+/* the sheet: one piece of paper, lit from the upper left */
+.lf-prose {
+  max-width: 50rem; padding: clamp(28px, 4vw, 56px) clamp(22px, 5vw, 64px); border-radius: var(--radius-l);
+  background: #fff; color: var(--paper-ink); box-shadow: 0 0 0 1px var(--pline), 0 1px 2px rgba(15,21,36,.05), 0 24px 48px -32px rgba(15,21,36,.28);
+  font-size: var(--t-body); line-height: 1.7;
+}
+.lf-prose > * + * { margin-top: 1em; }
+.lf-prose h2 { margin-top: 2.4em; padding-top: 1.4em; border-top: 1px solid var(--pline); font-size: var(--t-h3); font-weight: 620; font-stretch: 94%; letter-spacing: -.016em; line-height: 1.25; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.lf-prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.lf-prose h2 + * { margin-top: .7em; }
+.lf-prose p, .lf-prose li { max-width: 68ch; color: #283042; }
+.lf-prose ul { list-style: disc; padding-left: 1.3em; display: grid; gap: .45em; }
+.lf-prose li::marker { color: var(--paper-ink-3); }
+.lf-prose strong { font-weight: 620; color: var(--paper-ink); }
+.lf-prose a { color: var(--red-ink); text-decoration: underline; text-decoration-color: rgba(177,14,24,.35); text-underline-offset: .2em; transition: text-decoration-color var(--d-micro) var(--ease-out); }
+.lf-prose a:hover { text-decoration-color: currentColor; }
+.lf-prose p:empty { display: none; }
+.lf-page--legal .theme-light :focus-visible { --focus: #0f1524; }
+
+@media (max-width: 1023px) {
+  .lf-cover__grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .lf-doc__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .lf-index { display: none; }
+  .lf-jump { display: block; border-radius: var(--radius); background: #fff; box-shadow: 0 0 0 1px var(--pline); }
+  .lf-jump summary { min-height: 48px; align-items: center; padding: 0 var(--s-4); cursor: pointer; list-style: none; }
+  .lf-jump summary::-webkit-details-marker { display: none; }
+  .lf-jump summary::after { content: "+"; font-size: 1.125rem; line-height: 1; color: var(--paper-ink-2); }
+  .lf-jump[open] summary::after { content: "\2212"; }
+  .lf-jump summary span { margin-left: auto; }
+  .lf-jump ol { margin: 0 var(--s-4) var(--s-4); }
+  .lf-prose { max-width: none; }
+}
+@media (max-width: 480px) {
+  .lf-prose { padding: 24px 20px; border-radius: var(--radius); font-size: 1rem; }
+}
+
+/* ---------------------------------------------------------------- 3 · flows: stage, intro, sheet */
+.lf-stage { position: relative; padding-block: clamp(40px, 6vw, 88px) clamp(64px, 8vw, 112px); }
+.lf-stage__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7) clamp(40px, 6vw, 96px); align-items: start; }
+.lf-intro { position: sticky; top: calc(var(--nav-h) + 40px); display: grid; gap: var(--s-5); align-content: start; }
+.lf-intro .kicker { margin-bottom: 0; }
+.lf-intro h1 { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); font-weight: 650; font-stretch: 88%; letter-spacing: -.028em; line-height: 1.04; max-width: 15ch; }
+.lf-intro .cg-doc__lead, .lf-intro .hero__lead { font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); max-width: 34rem; }
+.lf-intro .cg-note {
+  position: relative; padding: 14px 16px 14px 44px; border-radius: var(--radius); max-width: 34rem;
+  font-size: var(--t-small); line-height: 1.5; color: var(--ink); background: var(--panel); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), inset 0 0 0 1px var(--line);
+}
+.lf-intro .cg-note::before { /* a lock: the security note */
+  content: ""; position: absolute; left: 16px; top: 18px; width: 14px; height: 11px; border-radius: 3px; background: var(--red-hi);
+}
+.lf-intro .cg-note::after { content: ""; position: absolute; left: 18.5px; top: 11px; width: 9px; height: 9px; border: 1.6px solid var(--red-hi); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.lf-intro__alt { display: grid; gap: var(--s-4); margin-top: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.lf-intro__alt .cg-flow__alt { color: var(--ink-2); font-size: var(--t-small); }
+.lf-intro__alt .btn-row { display: flex; }
+
+.lf-sheet {
+  position: relative; min-width: 0; border-radius: var(--radius-l); color: var(--paper-ink);
+  background: linear-gradient(170deg, #ffffff 0%, #f7f8fa 100%);
+  box-shadow: inset 1px 1px 0 #fff, 0 0 0 1px rgba(255,255,255,.06), var(--shadow-cast);
+}
+.lf-sheet .cg-panel, .lf-sheet .waitlist-modal, .lf-sheet > #pilot-app-invalid-token { padding: clamp(24px, 3.4vw, 44px); }
+.lf-sheet :focus-visible { --focus: #0f1524; }
+
+/* the application lived in a modal; here the sheet is the frame (its script only toggles [hidden]) */
+.lf-sheet .waitlist-modal-overlay { position: static; display: block; }
+.lf-sheet [hidden] { display: none !important; }
+.lf-sheet .waitlist-modal > h2 { font-size: var(--t-h3); font-weight: 620; font-stretch: 94%; letter-spacing: -.016em; line-height: 1.2; }
+.lf-sheet .waitlist-modal-sub { margin-top: var(--s-2); color: var(--paper-ink-2); }
+.lf-sheet .waitlist-modal > form { margin-top: var(--s-6); }
+.lf-sheet .page-lede { font-size: var(--t-lead); line-height: 1.5; color: var(--paper-ink); }
+.lf-sheet .page-lede a { color: var(--red-ink); text-underline-offset: .2em; }
+
+/* progress across the questions that need an answer (legalflows.js fills it; hidden without JS) */
+.lf-progress {
+  position: sticky; top: var(--nav-h); z-index: 2; display: grid; gap: 10px;
+  padding: 16px clamp(24px, 3.4vw, 44px) 14px; border-radius: var(--radius-l) var(--radius-l) 0 0;
+  background: rgba(255,255,255,.94); border-bottom: 1px solid var(--pline);
+}
+@supports (backdrop-filter: blur(8px)) { .lf-progress { background: rgba(255,255,255,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); } }
+.lf-progress__text { font-family: var(--mono); font-weight: 500; font-size: var(--t-label); color: var(--paper-ink-2); font-variant-numeric: tabular-nums; }
+.lf-progress__bar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+.lf-progress__bar i { position: relative; display: block; height: 4px; border-radius: 2px; overflow: hidden; background: var(--paper-3); }
+.lf-progress__bar i::after { content: ""; position: absolute; inset: 0; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; transition: transform 320ms var(--ease-out); }
+.lf-progress__bar i.is-done::after { transform: scaleX(1); }
+.lf-progress.is-complete .lf-progress__text { color: var(--paper-ink); }
+
+/* ---------------------------------------------------------------- 4 · flows: fields */
+.lf-sheet form { display: grid; gap: var(--s-6); }
+.lf-sheet .form-row { display: grid; gap: 6px; }
+.lf-sheet .form-row > label { font-size: var(--t-small); font-weight: 600; line-height: 1.4; color: var(--paper-ink); }
+.lf-sheet :is(.form-row input, .form-row select, .form-row textarea, .diag-manual, textarea) {
+  width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px;
+  background: #fff; color: var(--paper-ink); font: 400 1rem/1.4 var(--sans);
+  box-shadow: inset 0 0 0 1px var(--pline-2), 0 1px 2px rgba(15,21,36,.04);
+  transition: box-shadow var(--d-micro) var(--ease-out);
+}
+.lf-sheet select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23414a5b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; }
+.lf-sheet textarea { min-height: 112px; padding-block: 12px; resize: vertical; }
+.lf-sheet :is(input, select, textarea):hover { box-shadow: inset 0 0 0 1px rgba(15,21,36,.34), 0 1px 2px rgba(15,21,36,.04); }
+.lf-sheet :is(input[type="text"], input[type="tel"], input[type="email"], select, textarea):focus { outline: none; box-shadow: inset 0 0 0 2px var(--paper-ink), 0 0 0 4px rgba(15,21,36,.08); }
+.lf-sheet :is(input, select, textarea)::placeholder { color: var(--paper-ink-3); opacity: 1; }
+@media (min-width: 640px) {
+  .lf-sheet #pilot-app-form { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); row-gap: var(--s-5); }
+  .lf-sheet #pilot-app-form > :is(.form-row:has(textarea), button, .form-status) { grid-column: 1 / -1; }
+}
+
+/* question blocks (intake, assessment, follow-up) */
+.lf-sheet .diag-question { display: grid; gap: var(--s-3); padding-bottom: var(--s-6); border-bottom: 1px solid var(--pline); }
+.lf-sheet .diag-question:has(+ button) { border-bottom: 0; padding-bottom: 0; }
+.lf-sheet .diag-question-label { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; color: var(--paper-ink); }
+.lf-sheet .diag-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.lf-sheet .diag-option {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 14px; border-radius: 10px;
+  background: #fff; cursor: pointer; font-size: .9875rem; line-height: 1.35; color: var(--paper-ink);
+  box-shadow: inset 0 0 0 1px var(--pline-2), 0 1px 2px rgba(15,21,36,.04);
+  transition: box-shadow var(--d-micro) var(--ease-out), background-color var(--d-micro) var(--ease-out);
+}
+.lf-sheet .diag-option:hover { box-shadow: inset 0 0 0 1px rgba(15,21,36,.34), 0 1px 2px rgba(15,21,36,.04); }
+.lf-sheet .diag-option:has(input:checked) { background: #f1f3f6; box-shadow: inset 0 0 0 2px var(--paper-ink); }
+.lf-sheet .diag-option:has(input:focus-visible) { outline: 2px solid var(--paper-ink); outline-offset: 2px; }
+/* the radio: native input, drawn as a ring that fills on choice */
+.lf-sheet .diag-option input {
+  appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border-radius: 50%;
+  background: #fff; box-shadow: inset 0 0 0 1.5px rgba(15,21,36,.4); cursor: pointer;
+  transition: box-shadow 200ms var(--ease-out);
+}
+.lf-sheet .diag-option input:checked { box-shadow: inset 0 0 0 5px var(--red); }
+.lf-sheet .diag-option input:focus-visible { outline: none; }
+.lf-sheet .diag-manual { min-height: 44px; font-size: .9375rem; }
+
+/* the submit button: the system's primary, also for the class the follow-up script writes */
+.lf-sheet .btn.btn-primary { justify-self: start; background: var(--red); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.25); }
+.lf-sheet .btn.btn-primary:hover { background: #e2141f; }
+.lf-sheet .btn.btn-primary:active { background: var(--red-press); }
+@media (max-width: 639px) { .lf-sheet .btn.btn-primary { width: 100%; justify-self: stretch; } }
+
+/* the one status line under the button; scripts set .form-status / .form-status.error */
+.lf-sheet .form-status { min-height: 1.5em; margin-top: calc(-1 * var(--s-3)); font-size: var(--t-small); line-height: 1.5; color: var(--paper-ink-2); }
+.lf-sheet .form-status:empty { min-height: 0; margin: 0; }
+.lf-sheet .form-status.error { color: var(--red-ink); font-weight: 600; }
+
+/* ---------------------------------------------------------------- 5 · unsubscribe status */
+.lf-stage--status { display: grid; align-items: center; min-height: calc(78vh - var(--nav-h)); }
+.lf-status { display: grid; justify-items: start; gap: var(--s-5); max-width: 40rem; margin-inline: auto; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius-l);
+  background: var(--panel); box-shadow: inset 1px 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px var(--line); }
+.lf-status__icon { width: 40px; height: 40px; color: var(--ink-2); }
+.lf-status h1 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); font-weight: 650; font-stretch: 88%; letter-spacing: -.026em; line-height: 1.06; }
+.lf-status .page-lede { font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); }
+
+@media (max-width: 1023px) {
+  .lf-stage__grid { grid-template-columns: minmax(0, 1fr); }
+  .lf-intro { position: static; }
+}
+
+/* ---------------------------------------------------------------- 6 · internal sales hub (shell only)
+   The handbook keeps its own <style> block and every word. Its old token names are mapped onto the
+   V2 palette here, the shared system's same-named components (.card, .pill, .cell, .num, .eyebrow)
+   are handed back to the handbook, and the type is the system's. */
+body.cg-internal {
+  --navy-950: #0a0f1c; --navy-900: #0d1322; --navy-800: #232b3d;
+  --surface-dark: #151b29; --border-dark: rgba(255,255,255,.09);
+  --emerald: var(--red); --emerald-dark: #b10e18; --emerald-soft: rgba(208, 18, 29, .08);
+  --amber: #f5a524;
+  --white: #ffffff;
+  --slate-50: #f4f5f7; --slate-100: #e8ebf0; --slate-200: rgba(15, 21, 36, .12);
+  --slate-400: #939cae; --slate-500: #5b6475; --slate-700: #2b3242; --slate-900: #0f1524;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-pill: 999px;
+  --shadow-card: 0 0 0 1px rgba(15,21,36,.04), 0 1px 2px rgba(15,21,36,.04);
+  background: var(--paper); color: var(--paper-ink);
+}
+.cg-internal :focus-visible { --focus: #0f1524; }
+.cg-internal .ob-hero :focus-visible, .cg-internal .nav :focus-visible, .cg-internal .footer :focus-visible { --focus: #fff; }
+.cg-internal .container { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+.cg-internal .internal-strip { position: relative; z-index: 1; background: #f5a524; color: #0a0f1c; font-size: .8125rem; font-weight: 600; letter-spacing: 0; padding: 8px var(--pad); }
+.cg-internal .internal-strip span { font-weight: 400; }
+.cg-internal .section-dark { position: relative; background: var(--navy); color: var(--ink); isolation: isolate; }
+.cg-internal .section-dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 60% at 6% -8%, var(--key), transparent 62%); }
+.cg-internal .hero-glow { display: none; }
+.cg-internal .ob-hero h1 { color: var(--ink); font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); font-weight: 650; font-stretch: 88%; letter-spacing: -.028em; line-height: 1.04; max-width: 20ch; }
+.cg-internal .hero-product-mark { display: flex; align-items: baseline; gap: 8px; margin-bottom: var(--s-4); }
+.cg-internal .hero-product-mark .mark-name { font-family: var(--display); font-weight: 640; font-size: 1.0625rem; color: var(--ink); }
+.cg-internal .hero-product-mark .mark-by { font-size: var(--t-label); color: var(--ink-3); }
+.cg-internal .ob-hero .eyebrow { margin-bottom: var(--s-3); color: var(--ink-3); }
+.cg-internal .hero-meta b { font-weight: 600; }
+.cg-internal .ob-hero .prepared strong { color: var(--ink); font-weight: 600; }
+
+/* the handbook's type: the system's faces */
+.cg-internal :is(.ob-section h2, .cheat h2) { font-family: var(--display); font-weight: 640; font-stretch: 90%; letter-spacing: -.022em; line-height: 1.12; }
+.cg-internal .ob-section h3 { font-family: var(--display); font-weight: 620; font-stretch: 94%; letter-spacing: -.014em; }
+.cg-internal :is(.ob-section h4, .card h4, .journey h4) { font-family: var(--sans); font-weight: 620; letter-spacing: -.005em; }
+.cg-internal :is(.toc h2, .part-label, .ob-section > .num, .callout .callout-title, .journey .who, .objection .tag, .script .len, .say-grid > div.h, .cheat .cell h4, table.ob th) {
+  font-family: var(--mono); font-weight: 500; text-transform: none; letter-spacing: 0;
+}
+.cg-internal .ob-section :is(p, li) { line-height: 1.62; }
+.cg-internal .template { font-family: var(--mono); }
+.cg-internal .ob-section :is(ul, ol.plain) { list-style: disc; }
+.cg-internal .ob-section ol.plain { list-style: decimal; }
+.cg-internal .toc { top: calc(var(--nav-h) + 24px); max-height: calc(100vh - var(--nav-h) - 44px); }
+.cg-internal :is(.ob-section, [id]) { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.cg-internal .ob-section .num { font-variant-numeric: normal; }
+.cg-internal .cheat .num, .cg-internal .cheat .cell h4, .cg-internal .script .len { color: #ff8a8f !important; }
+.cg-internal .journey > li::before { color: #fff; background: var(--navy); }
+
+/* hand the same-named components back to the handbook */
+.cg-internal .card { position: static; box-shadow: none; }
+.cg-internal .card.dark { background: var(--navy-950); }
+.cg-internal .pill { height: auto; padding: 3px 10px; font-family: var(--sans); font-size: 12px; font-weight: 600; background: none; color: inherit; }
+.cg-internal .pill.live { background: #e7f5ec; color: #0f6a3a; }
+.cg-internal .pill.limited { background: #fdf0d5; color: #7a4a00; }
+.cg-internal .pill.notbuilt { background: #eceff3; color: var(--slate-500); }
+.cg-internal .pill.unproven { background: #e9eefb; color: #2a3f8f; }
+.cg-internal .cheat .cell { grid-column: auto; grid-row: auto; display: block; justify-items: initial; font-weight: 400; color: inherit; white-space: normal; font-variant-numeric: normal; }
+.cg-internal .cheat .cell > * { grid-area: auto; }
+.cg-internal .cheat .cell.wide { grid-column: 1 / -1; }
+.cg-internal .callout.good { background: #eef7f1; border-color: #bfe3cc; }
+.cg-internal .callout.good .callout-title { color: #0f6a3a; }
+.cg-internal .callout.info { background: #eef2fa; border-color: #c9d5ef; }
+.cg-internal .callout.info .callout-title { color: #2a3f8f; }
+.cg-internal .say-grid > div:nth-child(odd) { background: #f2f8f4; }
+.cg-internal .say-grid > div.h.ok { color: #0f6a3a; }
+.cg-internal .objection summary::after { color: var(--red); }
+.cg-internal .fit.strong { border-top-color: #138a4c; }
+.cg-internal table.ob tr.total td { background: #fbecec; }
+/* pieces the old site stylesheet drew */
+.cg-internal .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-items: stretch; margin: 14px 0; }
+.cg-internal .price-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+.cg-internal .price-card h3 { margin: 0 0 6px; font-size: 1.125rem; }
+.cg-internal .price-truck-range { font-family: var(--mono); font-size: var(--t-label); color: var(--slate-500); }
+.cg-internal .price-amount { font-family: var(--display); font-weight: 620; font-stretch: 88%; font-size: 2rem; letter-spacing: -.03em; color: var(--paper-ink); margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
+.cg-internal .price-amount span { font-family: var(--sans); font-size: var(--t-small); font-weight: 400; color: var(--slate-500); letter-spacing: 0; }
+.cg-internal .btn { min-height: 40px; }
+.cg-internal .btn-light { background: var(--paper-ink); color: #fff; }
+.cg-internal .btn-light:hover { background: #232b3d; }
+.cg-internal .ob-note { margin: 12px 4px 0; font-size: 12.5px; color: var(--slate-500); }
+.cg-internal .ob-section a.inline { color: var(--red-ink); }
+
+/* ---------------------------------------------------------------- 7 · motion (flows only) */
+html.motion .lf-sheet[data-enter]:not(.is-in) { transform: translateY(16px); }
+
+/* ---------------------------------------------------------------- 8 · print: the document only */
+@media print {
+  @page { margin: 18mm 16mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .nav, .footer, .skip-link, .lf-set, .lf-index, .lf-jump, .lf-progress, .lf-intro__alt { display: none !important; }
+  .lf-cover, .lf-doc, .lf-stage { padding: 0 !important; background: #fff !important; color: #000 !important; border: 0 !important; }
+  .lf-cover::before, .lf-stage::before { display: none !important; }
+  .lf-cover h1, .lf-cover__meta, .lf-cover__lead, .lf-intro h1, .lf-intro p { color: #000 !important; max-width: none; }
+  .lf-cover h1 { font-size: 22pt; }
+  .lf-cover__grid, .lf-doc__grid, .lf-stage__grid { display: block; }
+  .lf-cover { margin-bottom: 10mm !important; padding-bottom: 4mm !important; border-bottom: 1px solid #000 !important; }
+  .lf-prose { max-width: none; padding: 0; box-shadow: none; border-radius: 0; font-size: 10.5pt; line-height: 1.5; }
+  .lf-prose p, .lf-prose li { color: #000; max-width: none; }
+  .lf-prose h2 { font-size: 13pt; margin-top: 1.4em; padding-top: 0; border: 0; break-after: avoid; }
+  .lf-prose a { color: #000; }
+  .lf-sheet { box-shadow: none !important; background: #fff !important; }
+  .cg-internal .section-dark, .cg-internal .section-dark * { background: #fff !important; color: #000 !important; }
+}
+
+/* the trial button carried over from V1 keeps its arrow icon; drawn here */
+.lf-intro .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.lf-intro .btn:hover .m-arrow { transform: translateX(3px); }
+
+/* internal hub: list and link resets the old kit used to make (the V2 base resets only classed lists) */
+.cg-internal .toc ol, .cg-internal .toc-mobile ol { padding-left: 0; margin-left: 0; }
+.cg-internal .toc-mobile ol { padding-left: 1.2em; }
+.cg-internal .toc a, .cg-internal .toc-mobile a, .cg-internal .back-top { text-decoration: none; }
+.cg-internal .ob-section ul { padding-left: 0; }
+.cg-internal .nav { background: rgba(10, 15, 28, .96); }
+
+/* Fix round F2 · internal guide: keyboard-scrollable tables get a visible focus ring; phone link targets grow
+   (inline vertical padding enlarges the hit area without moving any text). */
+.cg-internal .is-scroller:focus-visible { outline: 2px solid #0f1524; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .cg-internal .toc-mobile a { display: flex; align-items: center; min-height: 44px; }
+  .cg-internal .content p a, .cg-internal .content li a, .cg-internal .content td a { padding-block: 15px; }
+  .cg-internal .back-top { display: inline-flex; align-items: center; min-height: 44px; }
+  .cg-internal .copy-btn { height: 44px; }
+}

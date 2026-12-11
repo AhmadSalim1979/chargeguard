@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>About — ChargeGuard by Qiyadon</title>
   <meta name="description" content="Why Qiyadon is building ChargeGuard, an early-stage revenue assurance platform for small-to-midsize US trucking carriers." />
   <meta name="robots" content="index, follow" />
@@ -17,10 +17,6 @@
   <meta property="og:url" content="https://chargeguard.net/about">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://chargeguard.net/assets/og-image.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,84 +28,332 @@
     "parentOrganization": { "@type": "Organization", "name": "Qiyadon", "url": "https://qiyadon.com/" }
   }
   </script>
-  <script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2"></script>
-  <script defer src="/assets/utm-signup-passthrough.js"></script>
-  <script defer src="/assets/site.js"></script>
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="preload" href="/assets/v2/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v2/fonts/plexmono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Progressive enhancement: .js when scripts run, .motion unless the visitor asks for reduced motion.
+   If the motion scripts never arrive, .motion is removed so every final state shows. */
+(function (d, w) {
+  var e = d.documentElement; e.classList.add('js');
+  if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) e.classList.add('motion');
+  setTimeout(function () { if (!w.__cgMotionReady) e.classList.remove('motion'); }, 3500);
+})(document, window);
+</script>
+<link rel="stylesheet" href="/assets/v2/cg2.css">
+<link rel="stylesheet" href="/assets/v2/company.css">
+<script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2" data-domains="chargeguard.net"></script>
+<script defer src="/assets/utm-signup-passthrough.js"></script>
+<script defer src="/assets/v2/cg2.js"></script>
+<script defer src="/assets/v2/company.js"></script>
 </head>
 <body>
-<header class="site-header" data-header>
-  <div class="nav-shell">
-    <a href="/" class="brand"><img src="/logo-mark.png" alt="ChargeGuard by Qiyadon" class="brand-mark-img"></a>
-    <nav class="nav-links" data-nav>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="cg-face" cx="30%" cy="24%" r="85%">
+      <stop offset="0" stop-color="#2b3449"/><stop offset=".55" stop-color="#171d2c"/><stop offset="1" stop-color="#0f1421"/>
+    </radialGradient>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 14.5V2.5M4 3h7.5l-1.8 3 1.8 3H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 16 16"><path d="M10.5 4.5 5.6 9.4a1.4 1.4 0 0 0 2 2l5-5a2.8 2.8 0 0 0-4-4l-5 5a4.2 4.2 0 0 0 6 6l4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 14 14"><path d="M1.5 7h10M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 240 240">
+      <circle class="clock__face" cx="120" cy="120" r="116"/>
+      <circle class="clock__rim" cx="120" cy="120" r="116"/>
+      <circle class="clock__ticks" cx="120" cy="120" r="104" pathLength="360" stroke-dasharray="0.5 5.5" stroke-dashoffset="0.25"/>
+      <circle class="clock__hours" cx="120" cy="120" r="103" pathLength="360" stroke-dasharray="1.2 28.8" stroke-dashoffset="0.6"/>
+      <circle class="clock__track" cx="120" cy="120" r="84"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- nav: same markup as /assets/v2/nav.html -->
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="/product">Product</a>
+      <a class="nav__link" href="/pricing">Pricing</a>
+      <a class="nav__link" href="/guides">Guides</a>
+      <a class="nav__link" href="/faq">FAQ</a>
+      <a class="nav__link" href="/about" aria-current="page">About</a>
     </nav>
-    <div class="nav-cta">
-      <a href="https://app.chargeguard.net/login" class="nav-signin">Sign In</a>
-      <a href="https://app.chargeguard.net/signup" class="btn btn-primary" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start Free Trial</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://app.chargeguard.net/login">Log in</a>
+      <a class="btn btn--primary btn--sm" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start a free trial</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/about" aria-current="page">About</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul>
+      <div class="cta-row"><a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_menu_start_trial">Start a free trial</a></div>
+    </nav>
   </div>
 </header>
-<section id="mission" class="section-light"><div class="container narrow content-page">
-  <h1>About ChargeGuard</h1>
-  <p class="page-lede">ChargeGuard is a product of Qiyadon, built to help small-to-midsize US trucking carriers make sure every dollar a load earns actually gets identified, billed, and tracked through to payment.</p>
-  <p>Small carriers don't have a billing department. The owner or one dispatcher is doing dispatch, driver coordination, invoicing, and chasing payment -- often after hours, often from memory. Money leaks in the gaps: a rate confirmation's terms nobody re-reads at invoice time, detention or a lumper receipt that never makes it onto the bill, a short pay nobody notices because nobody's watching for it.</p>
-  <p>ChargeGuard exists to close that gap. It reads the rate confirmation so the terms are never forgotten, captures what actually happened at each stop, builds the complete invoice -- freight and accessorials together -- and tracks it through to payment, flagging exactly what's still missing. For a carrier without a back-office team dedicated to this, that's the difference between money quietly left on the table and money that's actually identified, billed, and followed all the way to payment.</p>
-</div></section>
-<section class="section section-white media-feature-section"><div class="container media-feature-grid">
-  <div class="media-visual"><img src="/assets/about-owner-operator.jpg" alt="An owner-operator reviewing paperwork and a laptop at a desk, with a semi-truck visible through the window" loading="lazy"></div>
-  <div class="media-copy">
-    <h2>Built for the Fleet That Doesn't Have a Back Office for This</h2>
-    <p class="section-lede">Owner-operators and small-to-midsize fleets rarely have a dedicated team tracking revenue across every load and broker. ChargeGuard exists to close that gap automatically, so getting paid what you earned doesn't depend on someone remembering to chase it down.</p>
-  </div>
-</div></section>
-<section id="why-this-problem" class="section-white"><div class="container narrow content-page">
-  <h2>Why This Starts With Detention and Accessorials</h2>
-  <p>ChargeGuard started by solving detention and accessorial recovery specifically, because it's one of the clearest, most measurable places revenue leaks for small carriers. In 2023, detention affected 39.3% of all truckload stops, costing the industry an estimated $15.1 billion -- $3.6 billion in direct expenses and $11.5 billion in lost productivity, according to the American Transportation Research Institute (ATRI) 2024 driver detention study. Despite that, 94.5% of fleets charge detention fees, but fewer than 50% of those invoices actually get paid.</p>
-  <p>That's still core to ChargeGuard today -- but it's one piece of a broader job: making sure the whole load, not just the accessorials, gets correctly identified, billed, and accounted for from the rate confirmation through to reconciled payment.</p>
-</div></section>
-<section id="who-we-are" class="section-light"><div class="container narrow content-page">
-  <h2>Who We Are</h2>
-  <p>ChargeGuard is a product of Qiyadon, a company led by Ahmad Salim as Founding Board Member. We're focused on solving real problems for small-to-midsize trucking carriers in the US. If you'd like to know more, reach out via our contact page.</p>
-  <p>Because Qiyadon is founder-led and deliberately focused on one problem, you're dealing directly with the people building ChargeGuard -- not routed through tiers of support. That direct line matters here: revenue assurance only works when the specific terms and edge cases of your operation are actually understood, not treated as an afterthought.</p>
-</div></section>
-<section id="cta-section" class="section section-dark"><div class="container narrow final-cta">
-  <h2>Know Where Your Money Stands</h2>
-  <p class="section-lede">Start a free trial, or get in touch first with any questions.</p>
-  <a class="btn btn-primary" href="https://app.chargeguard.net/signup">Start Your 30-Day Free Trial</a>
-  <p class="hero-note">No credit card required. Cancel anytime. You'll talk to the people who built it -- not a call center.</p>
-</div></section>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <img src="/logo-text-mark.png" alt="ChargeGuard by Qiyadon" class="footer-brand-img">
-        <p>ChargeGuard by Qiyadon -- revenue assurance for small-to-midsize US trucking carriers, from rate confirmation to reconciled payment.</p>
-      </div>
-      <div class="footer-spacer" aria-hidden="true"></div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-of-service">Terms of Service</a>
-        <a href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</a>
-        <a href="/ownership-statement">Ownership Statement</a>
+
+<main id="main">
+<!-- About (company group): an editorial manifesto read line by line, the product's architecture
+     as one diagram, the real owner-operator photograph and the principles. Facts only from the
+     previous About page and the verified fact sheet; no invented team, history, customers or numbers. -->
+<section class="ab-hero theme-dark lit" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="kicker"><b>About</b> ChargeGuard, a product of Qiyadon</p>
+    <h1 class="ab-hero__h" id="hero-h">Built for the money side of <em>every load.</em></h1>
+    <div class="ab-hero__foot">
+      <p class="lead">ChargeGuard is Qiyadon's billing and revenue tracking product for owner-operators and fleets up to about 150 trucks. It reads the rate con, stores each broker's terms and turns the driver's stop times into one invoice per load.</p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_page_cta" data-umami-event-page="about">Start a free trial<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="/contact">Contact the team</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Qiyadon. ChargeGuard -- revenue assurance for small carriers.</span>
+    <figure class="ab-photo">
+      <div class="ab-photo__frame">
+        <img src="/assets/home/about-owner-operator-1256.jpg" srcset="/assets/home/about-owner-operator-720.jpg 720w, /assets/home/about-owner-operator-1256.jpg 1256w" sizes="(max-width: 760px) 100vw, 1256px" width="1256" height="707" alt="An owner-operator at his office desk going through load paperwork on a laptop, his truck parked outside the window" fetchpriority="high">
+      </div>
+      <figcaption>
+        <p>Built for 1 to about 150 trucks: owner-operators and small fleets without a billing department.</p>
+        <span class="mono">Who we build for</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ab-mf theme-dark lit edge-top" aria-labelledby="mf-h" data-mf>
+  <div class="wrap ab-mf__grid">
+    <div class="ab-mf__side">
+      <p class="kicker"><b>Manifesto</b> Why the money side of a load gets lost</p>
+      <h2 class="sr-only" id="mf-h">Why the money side of a load gets lost, and what we are building</h2>
+      <div class="ab-mf__meter" data-mf-meter aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Five lines on the problem ChargeGuard exists to fix.</p>
+    </div>
+    <div class="ab-mf__lines">
+      <p class="mf-line"><span class="mf-line__n">At a small carrier</span>The owner or one dispatcher runs dispatch, drivers, invoicing and collections, often after&nbsp;hours.</p>
+      <p class="mf-line"><span class="mf-line__n">Where the money lives</span>One load's money sits in four places: the rate con, the broker's contract, the driver's stop times and the payment that comes&nbsp;back.</p>
+      <p class="mf-line"><span class="mf-line__n">What goes missing</span>Kept apart, they let detention, a lumper receipt or a short pay <b>slip&nbsp;through.</b></p>
+      <p class="mf-line"><span class="mf-line__n">What we build</span>ChargeGuard keeps them on one record per load, from the rate con to the&nbsp;payment.</p>
+      <p class="mf-line"><span class="mf-line__n">Where it started</span>Detention came first. The job now is billing the whole load&nbsp;correctly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-light lit ab-arch" id="how" aria-labelledby="arch-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">What we are building</p>
+      <h2 class="t-h2" id="arch-h">One record per load, from the paperwork to the payment</h2>
+      <p>Three sources feed the load record. The record becomes one invoice, and each payment that comes back is checked against it, so you can see what is paid and what is still owed.</p>
+    </div>
+
+    <figure class="arch-fig" aria-labelledby="arch-cap">
+      <figcaption class="sr-only" id="arch-cap">Architecture diagram. Documents: the rate confirmation gives load details, linehaul, fuel surcharge and flat fees, never detention terms; the broker or shipper contract gives free time, detention, layover, TONU and lumper terms, confirmed by you; the driver app gives arrival and departure taps with photos. These build the load record, where ChargeGuard works out detention: for the example Tarvelle Logistics load, 1 hour 33 minutes at $65 an hour is $100.75. The record becomes one invoice of $2,325.75. A bank or factoring CSV is checked against it: $2,225.00 paid, $100.75 still owed, and from that short pay you can open a recovery case.</figcaption>
+      <div class="arch" data-arch aria-hidden="true">
+        <div class="arch__col" style="--i:0">
+          <p class="arch__step"><b>A</b> Documents</p>
+          <p class="arch__title">What you already have</p>
+          <div class="src">
+            <article class="doc">
+              <p class="doc__kind">Rate confirmation · photo or upload</p>
+              <p class="src__gets">Load details, linehaul, FSC, flat fees</p>
+              <p class="src__not">Never detention terms</p>
+            </article>
+            <article class="doc">
+              <p class="doc__kind">Broker or shipper contract · PDF</p>
+              <p class="src__gets">Free time, detention, layover, TONU, lumper</p>
+              <p class="stamp"><svg aria-hidden="true"><use href="#i-check"/></svg>Confirmed by you</p>
+            </article>
+            <article class="doc">
+              <p class="doc__kind">Driver app · each stop</p>
+              <p class="src__gets">Arrival and departure taps, evidence photos</p>
+            </article>
+          </div>
+        </div>
+        <div class="arch__wire" style="--i:0"></div>
+        <div class="arch__col" style="--i:1">
+          <p class="arch__step"><b>B</b> Load record</p>
+          <p class="arch__title">ChargeGuard does the maths</p>
+          <section class="slab ledger">
+            <header class="ledger__head"><div class="ledger__title"><span>Load record</span><strong>Tarvelle Logistics</strong></div></header>
+            <div class="ledger__rows">
+              <div class="lrow"><span>Terms</span><span class="cell">2 h free, $65/h</span></div>
+              <div class="lrow"><span>Linehaul</span><span class="cell">$1,850.00</span></div>
+              <div class="lrow"><span>FSC</span><span class="cell">$375.00</span></div>
+              <div class="lrow lrow--red"><span>Detention</span><span class="cell">$100.75</span><em>1 h 33 min × $65/h</em></div>
+            </div>
+          </section>
+          <p class="arch__note">Detention and accessorials from trip data and the stored terms.</p>
+        </div>
+        <div class="arch__wire arch__wire--wrap" style="--i:1"></div>
+        <div class="arch__col" style="--i:2">
+          <p class="arch__step"><b>C</b> Invoice</p>
+          <p class="arch__title">One invoice, the whole load</p>
+          <article class="doc invoice">
+            <div class="invoice__lines">
+              <div class="iline"><span>Linehaul</span><b>$1,850.00</b></div>
+              <div class="iline"><span>Fuel surcharge</span><b>$375.00</b></div>
+              <div class="iline"><span>Detention</span><b>$100.75</b></div>
+              <div class="iline iline--total"><span>Total</span><b>$2,325.75</b></div>
+            </div>
+            <ul class="attach"><li><svg aria-hidden="true"><use href="#i-clip"/></svg>Driver taps</li><li><svg aria-hidden="true"><use href="#i-clip"/></svg>Contract terms</li></ul>
+          </article>
+          <p class="arch__note">Each figure shows where it came from.</p>
+        </div>
+        <div class="arch__wire" style="--i:2"></div>
+        <div class="arch__col" style="--i:3">
+          <p class="arch__step"><b>D</b> Payment</p>
+          <p class="arch__title">Paid and still owed</p>
+          <section class="slab remit">
+            <p class="remit__file"><span>remittance.csv</span><span>bank or factoring</span></p>
+            <p class="remit__row"><span>Tarvelle Logistics</span><b>$2,225.00</b></p>
+            <p class="flag"><svg aria-hidden="true"><use href="#i-flag"/></svg>Short pay<span class="num">$100.75</span></p>
+          </section>
+          <div class="arch__states"><span>Paid</span><span>Outstanding</span></div>
+          <p class="arch__note">From a short pay you can open a recovery case.</p>
+        </div>
+      </div>
+    </figure>
+
+    <div class="ab-arch__foot">
+      <p>ChargeGuard doesn't dispatch loads. It works from an uploaded or photographed rate con, the driver app and manual entry, with nothing to install.</p>
+      <span class="dtag">Architecture diagram · example load, not an app screen</span>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-dark lit" id="principles" aria-labelledby="pr-h">
+  <div class="wrap ab-pr__grid">
+    <div class="section-head">
+      <p class="kicker">Principles</p>
+      <h2 class="t-h2" id="pr-h">How we build it</h2>
+    </div>
+    <ol class="ab-pr__list" data-enter>
+      <li><span class="ab-pr__n">01</span><h3>Founder-led</h3><p>You deal with the people building ChargeGuard, not tiers of support.</p></li>
+      <li><span class="ab-pr__n">02</span><h3>Made for fleets with no back office</h3><p>Owner-operators and small fleets from 1 to about 150 trucks, where billing happens after hours.</p></li>
+      <li><span class="ab-pr__n">03</span><h3>Each document does its own job</h3><p>The rate con gives load details, linehaul, FSC and flat fees. Detention, layover, TONU and lumper terms come from the broker's contract.</p></li>
+      <li><span class="ab-pr__n">04</span><h3>You confirm the terms</h3><p>Each broker's free time and rates are read from the contract once and saved only after you confirm them.</p></li>
+      <li><span class="ab-pr__n">05</span><h3>Time from the driver's taps</h3><p>Detention comes from the driver's arrival and departure taps. ChargeGuard works out detention from the exact arrival and departure times, with no rounding. If your contract rounds billable time, change the amount on the charge line before you send the claim; the change and your reason are recorded.</p></li>
+      <li><span class="ab-pr__n">06</span><h3>The whole load, invoice to payment</h3><p>One invoice per load. Paid and outstanding amounts tracked per load; bank and factoring CSV import. From a short pay you can open a recovery case.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section theme-light lit edge-top" id="detention" aria-labelledby="det-h">
+  <div class="wrap ab-det__grid">
+    <div>
+      <p class="kicker">Where it started</p>
+      <h2 class="t-h2" id="det-h" style="margin-top:16px">Why detention came first</h2>
+      <p class="lead" style="margin-top:20px;color:var(--paper-ink-2)">Waiting at the dock is common, and often unpaid. From ATRI's 2024 driver detention study:</p>
+      <dl class="ab-det__stats">
+        <div><dt>of truckload stops hit detention in 2023</dt><dd>39.3%</dd></div>
+        <div><dt>estimated cost to the industry</dt><dd>$15.1B</dd></div>
+        <div><dt>of fleets charge detention fees, yet fewer than half of those invoices get paid</dt><dd>94.5%</dd></div>
+      </dl>
+      <p class="ab-det__more">Detention is still core to ChargeGuard, inside a wider job: billing the whole load correctly, from the rate con to the payment.</p>
+    </div>
+    <figure class="ab-det__shot" data-enter>
+      <div class="frame"><img src="/assets/guides/ui-driver-stop.jpg" width="720" height="480" alt="The ChargeGuard driver app at a pickup: arrival logged at 06:32, a Mark departed button and a detention proof photo attached" loading="lazy" decoding="async"></div>
+      <figcaption><span class="rtag">Real app screen</span><span>The driver app at a pickup: arrival logged, proof photo attached.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section theme-dark lit" id="why" aria-labelledby="why-h">
+  <div class="wrap ab-why__grid">
+    <div class="ab-why__story">
+      <p class="kicker">Why we built it</p>
+      <h2 class="t-h2" id="why-h">Why Qiyadon built ChargeGuard</h2>
+      <p class="lead">Small carriers don't have a billing department. The owner or one dispatcher does dispatch, driver coordination, invoicing and chasing payment, often after hours and often from memory.</p>
+      <p class="ab-why__k">Money leaks in the gaps:</p>
+      <ul class="ab-why__gaps">
+        <li>A rate con's terms nobody re-reads at invoice time.</li>
+        <li>Detention or a lumper receipt that never makes it onto the bill.</li>
+        <li>A short pay nobody notices, because nobody is watching for it.</li>
+      </ul>
+    </div>
+    <div class="ab-why__commit">
+      <h3 class="ab-why__h">What we commit to</h3>
+      <dl class="ab-why__list">
+        <div><dt>Billing you can check</dt><dd>ChargeGuard works out detention from the exact arrival and departure times, with no rounding: 1&nbsp;h&nbsp;33&nbsp;min at $65/h is $100.75. Each line on the invoice shows where it came from: the rate con, the contract terms you confirmed, or the driver's taps.</dd></div>
+        <div><dt>No promise we can't keep</dt><dd>ChargeGuard helps you bill each load in full and shows what is still owed. Whether a broker pays is up to the broker; ChargeGuard makes sure you know exactly what to ask for.</dd></div>
+        <div><dt>Your data stays yours</dt><dd>Your load, invoice and payment records remain your property, and you can ask for an export of all of it. See the <a class="link" href="/ownership-statement">Ownership Statement</a>.</dd></div>
+        <div><dt>People you can reach</dt><dd>Email <a class="link" href="mailto:contact@chargeguard.net">contact@chargeguard.net</a> or use the <a class="link" href="/contact">contact page</a>. Replies come from the people who build ChargeGuard, not a call center.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-dark lit edge-top" id="company" aria-labelledby="co-h">
+  <div class="wrap ab-co__grid">
+    <div>
+      <p class="kicker">The company</p>
+      <h2 class="t-h2" id="co-h">Qiyadon, the company behind the product</h2>
+      <p class="lead">ChargeGuard is a product of Qiyadon, led by Ahmad Salim as Founding Board Member. Qiyadon works on one problem: helping small US carriers bill every load in full and see what is still owed.</p>
+      <div class="cta-row" style="margin-top:32px">
+        <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_page_cta" data-umami-event-page="about">Start a free trial<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="/product">See the product</a>
+      </div>
+      <ul class="facts" style="margin-top:20px"><li>30 days free</li><li>No card</li><li>No automatic charge</li><li>Plans from $17/month</li></ul>
+    </div>
+    <div class="card ab-co__card" data-enter>
+      <p class="eyebrow">Reachable by email</p>
+      <a class="co-mail" href="mailto:contact@chargeguard.net">contact@chargeguard.net</a>
+      <p>Write to the people who build ChargeGuard, or use the <a class="link" href="/contact">contact page</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79" loading="lazy"></a>
+        <p>Freight billing and revenue tracking for small trucking carriers. It doesn't dispatch loads.</p>
+      </div>
+      <nav aria-labelledby="ft-product"><h2 id="ft-product">Product</h2><ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/detention-pay-calculator">Detention pay calculator</a></li>
+        <li><a href="/diagnostic">Revenue leak diagnostic</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-guides"><h2 id="ft-guides">Guides</h2><ul>
+        <li><a href="/guides">All guides</a></li>
+        <li><a href="/how-to-file-a-detention-claim">Filing a detention claim</a></li>
+        <li><a href="/how-to-avoid-detention-claim-disputes">Avoiding detention disputes</a></li>
+        <li><a href="/layover-vs-tonu-vs-lumper-fees">Layover, TONU and lumper fees</a></li>
+        <li><a href="/why-detention-terms-vary-by-broker">Why terms vary by broker</a></li>
+        <li><a href="/detention-pay-rates-owner-operators-small-fleets">Detention pay rates</a></li>
+        <li><a href="/content/why-carriers-dont-collect-detention-pay">Why detention goes uncollected</a></li>
+        <li><a href="/compare/chargeguard-vs-manual-spreadsheet-tracking">ChargeGuard and spreadsheets</a></li>
+        <li><a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard gets your data</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/ownership-statement">Ownership statement</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Qiyadon</span>
+      <ul>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms-of-service">Terms of service</a></li>
+        <li><a href="/cancellation-refund-policy">Cancellation and refunds</a></li>
+      </ul>
     </div>
   </div>
 </footer>

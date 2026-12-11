@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-story>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ChargeGuard — Revenue Assurance for Small Trucking Carriers</title>
   <meta name="description" content="ChargeGuard reads the rate confirmation, tracks what your truck actually earned, builds the invoice, tracks payment, and flags what's still missing -- for" />
   <meta name="robots" content="index, follow" />
@@ -17,10 +17,6 @@
   <meta property="og:url" content="https://chargeguard.net/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://chargeguard.net/assets/og-image.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,10 +59,10 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "What does ChargeGuard actually do?", "acceptedAnswer": { "@type": "Answer", "text": "ChargeGuard reads your rate confirmation to determine what a load should pay, captures what actually happened at each stop (including detention, layover, TONU, and lumper evidence), builds the complete freight and accessorial invoice, tracks what was paid, and flags what's still missing -- including short pays." } },
-      { "@type": "Question", "name": "Is ChargeGuard a TMS?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard doesn't dispatch loads or replace your TMS. It focuses on the money: making sure what a load earned is correctly identified, billed, and accounted for. Keep the tools you already use for dispatch." } },
-      { "@type": "Question", "name": "How much does ChargeGuard cost?", "acceptedAnswer": { "@type": "Answer", "text": "ChargeGuard is priced in tiered monthly subscriptions based on fleet size, under Founding Pricing: $17/month for 1-5 trucks, $39/month for 6-15 trucks, $79/month for 16-50 trucks, and $149/month for 51-150 trucks. Fleets of 151+ trucks are custom/contact pricing. Founding Pricing locks in your rate for your first 12 months." } },
-      { "@type": "Question", "name": "Do I need an ELD or TMS integration to use it?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard works from an uploaded or photographed rate confirmation, the driver app, and manual entry -- nothing else to install or connect." } },
-      { "@type": "Question", "name": "Can ChargeGuard catch a short pay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. When a broker pays less than the invoice, ChargeGuard detects the gap and opens a recovery case so it doesn't silently disappear." } },
+      { "@type": "Question", "name": "Does ChargeGuard dispatch loads or manage my fleet?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard doesn't dispatch loads or manage your fleet. It focuses on the money: making sure what a load earned is correctly identified, billed, and accounted for. Keep the tools you already use for dispatch." } },
+      { "@type": "Question", "name": "How much does ChargeGuard cost?", "acceptedAnswer": { "@type": "Answer", "text": "ChargeGuard is priced in tiered monthly subscriptions based on fleet size, under Founding Pricing: $17/month for 1-5 trucks, $39/month for 6-15 trucks, $79/month for 16-50 trucks, and $149/month for 51-150 trucks. Fleets of 151+ trucks are custom/contact pricing. Founding Pricing locks in your rate for your first 12 paid months." } },
+      { "@type": "Question", "name": "Do I need to connect other software to use it?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard works from an uploaded or photographed rate confirmation, the driver app, and manual entry -- nothing else to install or connect." } },
+      { "@type": "Question", "name": "Can ChargeGuard catch a short pay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. When a broker pays less than the invoice, ChargeGuard shows the amount still owed and finds the short pay, and you can open a recovery case from it so it doesn't silently disappear." } },
       { "@type": "Question", "name": "Is there a contract or commitment period?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard operates month-to-month with no long-term contract. You can cancel at any time." } }
     ]
   }
@@ -81,279 +77,708 @@
     "uploadDate": "2026-11-05T00:00:00Z",
     "duration": "PT48S",
     "contentUrl": "https://chargeguard.net/assets/videos/earned-revenue-invoice-demo.mp4?v=humanv3",
-    "embedUrl": "https://chargeguard.net/#see-it-in-action"
+    "embedUrl": "https://chargeguard.net/#real-app"
   }
   </script>
-  <script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2"></script>
-  <script defer src="/assets/utm-signup-passthrough.js"></script>
-  <script defer src="/assets/site.js"></script>
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="preload" href="/assets/v2/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v2/fonts/plexmono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Progressive enhancement: .js when scripts run, .motion unless the visitor asks for reduced motion.
+   If the motion scripts never arrive, .motion is removed so every final state shows. */
+(function (d, w) {
+  var e = d.documentElement; e.classList.add('js');
+  if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) e.classList.add('motion');
+  setTimeout(function () { if (!w.__cgMotionReady) e.classList.remove('motion'); }, 3500);
+})(document, window);
+</script>
+<link rel="stylesheet" href="/assets/v2/cg2.css">
+<link rel="stylesheet" href="/assets/v2/home.css">
+<script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2" data-domains="chargeguard.net"></script>
+<script defer src="/assets/utm-signup-passthrough.js"></script>
+<script defer src="/assets/vendor/gsap.min.js"></script>
+<script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/assets/v2/cg2.js"></script>
+<script defer src="/assets/v2/home.js"></script>
 </head>
 <body>
-<header class="site-header" data-header>
-  <div class="nav-shell">
-    <a href="/" class="brand"><img src="/logo-mark.png" alt="ChargeGuard by Qiyadon" class="brand-mark-img"></a>
-    <nav class="nav-links" data-nav>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="cg-face" cx="30%" cy="24%" r="85%">
+      <stop offset="0" stop-color="#2b3449"/><stop offset=".55" stop-color="#171d2c"/><stop offset="1" stop-color="#0f1421"/>
+    </radialGradient>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 16 16"><path d="M4 14.5V2.5M4 3h7.5l-1.8 3 1.8 3H4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 16 16"><path d="M10.5 4.5 5.6 9.4a1.4 1.4 0 0 0 2 2l5-5a2.8 2.8 0 0 0-4-4l-5 5a4.2 4.2 0 0 0 6 6l4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 14 14"><path d="M1.5 7h10M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 240 240">
+      <circle class="clock__face" cx="120" cy="120" r="116"/>
+      <circle class="clock__rim" cx="120" cy="120" r="116"/>
+      <circle class="clock__ticks" cx="120" cy="120" r="104" pathLength="360" stroke-dasharray="0.5 5.5" stroke-dashoffset="0.25"/>
+      <circle class="clock__hours" cx="120" cy="120" r="103" pathLength="360" stroke-dasharray="1.2 28.8" stroke-dashoffset="0.6"/>
+      <circle class="clock__track" cx="120" cy="120" r="84"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- nav: same markup as /assets/v2/nav.html -->
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="/product">Product</a>
+      <a class="nav__link" href="/pricing">Pricing</a>
+      <a class="nav__link" href="/guides">Guides</a>
+      <a class="nav__link" href="/faq">FAQ</a>
+      <a class="nav__link" href="/about">About</a>
     </nav>
-    <div class="nav-cta">
-      <a href="https://app.chargeguard.net/login" class="nav-signin">Sign In</a>
-      <a href="https://app.chargeguard.net/signup" class="btn btn-primary" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start Free Trial</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://app.chargeguard.net/login">Log in</a>
+      <a class="btn btn--primary btn--sm" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start a free trial</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul>
+      <div class="cta-row"><a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_menu_start_trial">Start a free trial</a></div>
+    </nav>
   </div>
 </header>
 
-<section id="hero" class="hero section-dark"><div class="hero-glow" aria-hidden="true"></div>
-<div class="container hero-grid">
-  <div class="hero-copy">
-    <div class="hero-product-mark"><span class="mark-name">ChargeGuard</span><span class="mark-by">by Qiyadon</span></div>
-    <p class="eyebrow">Revenue assurance for small carriers</p>
-    <h1>Know What Every Load Should Pay. Catch What Doesn't.</h1>
-    <p class="section-lede">ChargeGuard reads the rate confirmation, captures what your truck actually earned, builds the invoice, tracks payment, and flags what's still missing.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_hero" data-umami-event-page="home">Start Your 30-Day Free Trial</a>
-      <a href="/product" class="btn btn-secondary" data-umami-event="cta_click" data-umami-event-cta="see_how_it_works_hero" data-umami-event-page="home">See How ChargeGuard Works</a>
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero theme-dark lit" aria-labelledby="hero-h">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Freight billing for owner-operators and small fleets</p>
+      <h1 class="t-display" id="hero-h">Know what every load earned, and whether you got paid in&nbsp;full.</h1>
+      <p class="lead">ChargeGuard reads the broker contract and rate con, times detention from your driver's taps, builds the invoice, shows what is still owed and finds short pays.</p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_hero" data-umami-event-page="home">Try ChargeGuard on one real load<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#story">See how it works</a>
+      </div>
+      <ul class="facts">
+        <li>30 days free</li><li>No card</li><li>No automatic charge</li><li>Nothing to install or connect</li><li>Plans from $17/month</li>
+      </ul>
     </div>
-    <p class="hero-note">No card required &bull; Plans from $17/month &bull; Founding price locked for 12 months</p>
-  </div>
-  <div class="hero-visual"><img src="/assets/hero-truck-dock.jpg" alt="A semi-truck at a loading dock at dusk" loading="eager" fetchpriority="high"></div>
-</div></section>
 
-<section id="problem" class="section section-light"><div class="container narrow section-head centered">
-  <p class="eyebrow">The Problem</p>
-  <h2>A Load Can Earn More Than the Number Somebody Remembers to Invoice</h2>
-  <p class="section-lede" style="margin:14px auto 0;">Between the rate confirmation and the money hitting your account, revenue leaks in a dozen small, ordinary ways -- not because anyone's dishonest, but because nobody has time to track every one of them by hand.</p>
-</div>
-<div class="container">
-  <div class="card-grid">
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M9 12h6M9 16h6M13 3v5h5"/></svg></div>
-        <h3>Terms nobody re-reads</h3>
-        <p>The rate con says FSC, stop-off pay, and specific accessorial terms -- but by invoice time, nobody's checking the document again.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>Detention, layover, TONU</h3>
-        <p>Your driver waited past free time, got held overnight, or showed up to a cancelled pickup -- and it never made it onto an invoice.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><circle cx="8" cy="11" r="0.5" fill="currentColor"/><circle cx="12" cy="11" r="0.5" fill="currentColor"/><circle cx="16" cy="11" r="0.5" fill="currentColor"/><circle cx="8" cy="15" r="0.5" fill="currentColor"/><circle cx="12" cy="15" r="0.5" fill="currentColor"/></svg></div>
-        <h3>Lumper and reimbursements</h3>
-        <p>A driver pays a lumper out of pocket and the receipt sits in a text thread, never making it back onto the invoice.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
-        <h3>Billing mistakes</h3>
-        <p>A line gets missed, a rate gets mistyped, or an invoice goes out incomplete -- and nobody catches it until the money doesn't show up.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
-        <h3>Short pays</h3>
-        <p>The broker pays less than the invoice, without explanation -- and without someone watching for it, that gap just quietly disappears.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3L16 10"/></svg></div>
-        <h3>No one watching the total</h3>
-        <p>Not every load has every charge -- but without a system tracking it end to end, you can't tell which ones you're missing until it's too late to collect.</p>
-      </div>
-  </div>
-</div></section>
+    <figure class="hero__stage" id="hero-dgm" aria-labelledby="hero-dgm-cap">
+      <figcaption class="hero__stage-bar">
+        <span class="dtag">Workflow diagram · not an app screen</span>
+        <span class="sr-only" id="hero-dgm-cap">Diagram of one load's record. The broker contract's terms, 2 hours free and then $65 an hour, are confirmed by you. The rate con gives a linehaul of $1,850 and a fuel surcharge of $375. The driver taps arrival at 9:12 AM and departure at 12:45 PM, so after 2 hours free there is 1 hour 33 minutes of detention: $100.75. The invoice totals $2,325.75. A payment of $2,225.00 is matched to the load, a suggested match you confirm, and $100.75 shows as still owing.</span>
+        <span class="player" data-player hidden>
+          <button type="button" class="ctl" data-ctl="pause" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Pause</span></button>
+          <button type="button" class="ctl" data-ctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+        </span>
+      </figcaption>
 
-<section id="revenue-loop" class="section section-dark"><div class="container narrow section-head centered">
-  <p class="eyebrow">How Money Moves Through ChargeGuard</p>
-  <h2>Contracted &rarr; Earned &rarr; Invoiced &rarr; Paid &rarr; Reconciled</h2>
-  <p class="section-lede" style="margin:14px auto 0;">Every load follows the same loop. ChargeGuard tracks it end to end, so nothing falls out between steps.</p>
-</div>
-<div class="container">
-  <div class="revenue-loop">
-      <div class="revenue-loop-step"><div class="loop-num">1</div><strong>Rate Con</strong><span>What was contracted</span></div>
-      <div class="revenue-loop-arrow">&rarr;</div>
-      <div class="revenue-loop-step"><div class="loop-num">2</div><strong>The Load</strong><span>What happened</span></div>
-      <div class="revenue-loop-arrow">&rarr;</div>
-      <div class="revenue-loop-step"><div class="loop-num">3</div><strong>Earned</strong><span>What it actually earned</span></div>
-      <div class="revenue-loop-arrow">&rarr;</div>
-      <div class="revenue-loop-step"><div class="loop-num">4</div><strong>Invoiced</strong><span>What got billed</span></div>
-      <div class="revenue-loop-arrow">&rarr;</div>
-      <div class="revenue-loop-step"><div class="loop-num">5</div><strong>Paid</strong><span>What came in</span></div>
-      <div class="revenue-loop-arrow">&rarr;</div>
-      <div class="revenue-loop-step"><div class="loop-num">6</div><strong>Reconciled</strong><span>Financially closed</span></div>
-  </div>
-  <div class="revenue-loop-exceptions">
-    <span class="tag-label">Exceptions ChargeGuard watches for:</span>
-    <span class="loop-exception-pill">Detention</span>
-    <span class="loop-exception-pill">Layover</span>
-    <span class="loop-exception-pill">TONU</span>
-    <span class="loop-exception-pill">Lumper</span>
-    <span class="loop-exception-pill">Short Pay</span>
-  </div>
-</div></section>
+      <div class="hd" aria-hidden="true">
+        <div class="hd__docs">
+          <article class="doc hd-contract" data-b="contract">
+            <p class="doc__kind">Broker contract · PDF</p>
+            <p class="doc__name">Tarvelle Logistics</p>
+            <dl class="fields">
+              <div class="field" data-hl="free"><dt>Free time</dt><dd>2 h</dd><span class="hl"></span></div>
+              <div class="field" data-hl="rate"><dt>Detention</dt><dd>$65.00/h</dd><span class="hl"></span></div>
+            </dl>
+            <p class="stamp" data-b="stamp"><svg aria-hidden="true"><use href="#i-check"/></svg>Confirmed by you</p>
+          </article>
+          <article class="doc hd-ratecon" data-b="ratecon">
+            <p class="doc__kind">Rate confirmation · photo</p>
+            <p class="doc__name">Load · 2 stops</p>
+            <dl class="fields">
+              <div class="field" data-hl="lh"><dt>Linehaul</dt><dd>$1,850.00</dd><span class="hl"></span></div>
+              <div class="field" data-hl="fsc"><dt>Fuel surcharge</dt><dd>$375.00</dd><span class="hl"></span></div>
+            </dl>
+          </article>
+        </div>
 
-<section id="how-it-works" class="section section-white"><div class="container narrow section-head centered">
-  <h2>How It Works</h2>
-  <p class="section-lede" style="margin:14px auto 0;">Five steps, from rate confirmation to knowing exactly where your money stands.</p>
-</div>
-<div class="container">
-  <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>Upload the rate confirmation</h3>
-        <p>Photograph it or upload it from the office. ChargeGuard reads the contracted linehaul, FSC, and accessorial terms.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>Run the load</h3>
-        <p>Your driver taps Start trip once and Stop trip once per load; at each stop they tap Mark arrived and Mark departed. Detention, layover, TONU, and lumper evidence is captured as it happens.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Bill what was legitimately earned</h3>
-        <p>ChargeGuard builds the complete freight and accessorial invoice from what actually happened -- not a guess reconstructed later.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h3>Track payment</h3>
-        <p>See what's been paid, what's partial, and what's still outstanding, across every load and broker.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <h3>See what's still missing</h3>
-        <p>When something doesn't match -- a short pay, a missing payment -- ChargeGuard flags it and tells you exactly what's needed next.</p>
-      </div>
-  </div>
-  <div class="centered" style="margin-top:44px;"><a class="btn btn-primary" href="/product" data-umami-event="cta_click" data-umami-event-cta="see_how_it_works" data-umami-event-page="home">See How It Works in Detail</a></div>
-</div></section>
+        <div class="hd-clock" data-b="clock" data-clock-root>
+          <div class="clock"><svg viewBox="0 0 240 240"><use href="#i-clock"/>
+            <circle class="clock__free" data-clk="free" cx="120" cy="120" r="84" pathLength="720" stroke-dasharray="120 720" stroke-dashoffset="0" transform="rotate(186 120 120)"/>
+            <circle class="clock__det" data-clk="det" cx="120" cy="120" r="84" pathLength="720" stroke-dasharray="93 720" stroke-dashoffset="0" transform="rotate(246 120 120)"/>
+            <line class="clock__mark" x1="91.5" y1="56.1" x2="80.1" y2="30.5"/>
+            <g data-clk="hh" transform="rotate(22.5 120 120)"><line class="clock__hand-h" x1="120" y1="132" x2="120" y2="66"/></g>
+            <g data-clk="mh" transform="rotate(270 120 120)"><line class="clock__hand-m" x1="120" y1="136" x2="120" y2="42"/></g>
+            <circle class="clock__pin" cx="120" cy="120" r="6"/>
+          </svg></div>
+          <div class="clock-read">
+            <span class="clock-read__now">Dock clock <b data-clk="now">12:45 PM</b></span>
+            <span class="clock-read__k" data-clk="label">Detention</span>
+            <b class="clock-read__min" data-clk="min">1 h 33 min</b>
+            <b class="clock-read__usd" data-clk="usd">$100.75</b>
+          </div>
+        </div>
 
-<section id="accessorial-proof" class="section section-light media-feature-section"><div class="container media-feature-grid">
-  <div class="media-visual"><img src="/assets/detention-waiting.jpg" alt="A truck driver waiting at a loading dock, checking the time" loading="lazy"></div>
-  <div class="media-copy">
-    <p class="eyebrow">Still a Core Strength</p>
-    <h2>Detention and Accessorials, Done Right</h2>
-    <p class="section-lede">This is where ChargeGuard started, and it's still one of the things it does best: your broker or shipper's own free-time and accessorial terms, stored once and applied automatically, combined with your driver's timestamps and any receipts or evidence photos -- turned into a documented, defensible line on the invoice, not a guess reconstructed from memory.</p>
-  </div>
-</div></section>
-
-<section id="complete-billing" class="section section-white media-feature-section reverse"><div class="container media-feature-grid">
-  <div class="media-visual"><img src="/assets/claims-review.jpg" alt="A dispatcher reviewing a documented invoice on a laptop" loading="lazy"></div>
-  <div class="media-copy">
-    <p class="eyebrow">The Complete Invoice</p>
-    <h2>Not Just the Accessorials -- the Whole Invoice</h2>
-    <p class="section-lede">ChargeGuard builds the complete freight invoice: contracted linehaul and FSC alongside every legitimate accessorial charge the load actually earned, with the evidence and the broker's own terms cited line by line. One invoice, everything on it, nothing left for you to reconstruct separately.</p>
-  </div>
-</div></section>
-
-<section id="payment-reconciliation" class="section section-light"><div class="container narrow section-head centered">
-  <p class="eyebrow">Payment &amp; Reconciliation</p>
-  <h2>Know What Got Paid -- and What Didn't</h2>
-  <p class="section-lede" style="margin:14px auto 0;">An invoice isn't the finish line. ChargeGuard tracks what happens after you send it.</p>
-</div>
-<div class="container">
-  <div class="card-grid">
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <h3>Every invoice tracked</h3>
-        <p>Sent, outstanding, partially paid, or fully paid -- one place to see where every invoice actually stands.</p>
+        <section class="slab ledger hd-ledger" data-b="ledger">
+          <header class="ledger__head">
+            <div class="ledger__title"><span>Load record</span><strong>Tarvelle Logistics</strong></div>
+            <div class="ledger__state">
+              <span class="pill" data-st="building">Building</span>
+              <span class="pill" data-st="invoiced">Invoiced</span>
+              <span class="pill pill--red" data-st="short">Short-paid</span>
+            </div>
+          </header>
+          <div class="ledger__rows">
+            <div class="lrow" data-row="terms"><span>Contract terms</span><span class="cell"><span class="ph">–</span><span class="v">2 h free, $65/h</span></span></div>
+            <div class="lrow" data-row="lh"><span>Linehaul</span><span class="cell"><span class="ph">–</span><span class="v">$1,850.00</span></span></div>
+            <div class="lrow" data-row="fsc"><span>Fuel surcharge</span><span class="cell"><span class="ph">–</span><span class="v">$375.00</span></span></div>
+            <div class="lrow" data-row="det"><span>Detention</span><span class="cell"><span class="ph">–</span><span class="v">$100.75</span></span><em>1 h 33 min × $65/h</em></div>
+            <div class="lrow lrow--total" data-row="total"><span>Invoice total</span><span class="cell"><span class="ph">–</span><span class="v">$2,325.75</span></span></div>
+            <div class="lrow" data-row="paid"><span>Paid</span><span class="cell"><span class="ph">–</span><span class="v">$2,225.00</span></span><em>Suggested match · confirmed</em></div>
+          </div>
+          <p class="flag" data-b="flag"><svg aria-hidden="true"><use href="#i-flag"/></svg>Short pay found<span class="num">$100.75</span></p>
+        </section>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
-        <h3>Payments recorded or imported</h3>
-        <p>Record a payment by hand, or import your bank's or factoring company's remittance CSV -- ChargeGuard matches it to the right invoice automatically where it can, and flags the rest for you to confirm.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3L16 10"/></svg></div>
-        <h3>Partial payments handled</h3>
-        <p>A partial payment or a known factoring/quick-pay deduction doesn't get mistaken for a mistake -- ChargeGuard tracks exactly what's still owed.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <h3>Short pays surfaced</h3>
-        <p>When a broker pays less than the invoice, ChargeGuard detects the gap and opens a recovery case -- so it's tracked, not forgotten.</p>
-      </div>
-  </div>
-</div></section>
+    </figure>
 
-<section id="action-needed" class="section section-white"><div class="container narrow section-head centered">
-  <p class="eyebrow">Action Needed</p>
-  <h2>ChargeGuard Handles What It Can. It Tells You the Rest.</h2>
-  <p class="section-lede" style="margin:14px auto 0;">When something genuinely needs your input -- a missing document, a term to confirm, a short pay to resolve -- ChargeGuard tells you exactly what's missing and what to do next. No digging through a dashboard trying to guess.</p>
-</div></section>
-
-<section id="see-it-in-action" class="section section-light"><div class="container narrow section-head centered">
-  <h2>See a Piece of It in Action</h2>
-  <p class="section-lede" style="margin:14px auto 0;">A real walkthrough, not a mockup -- contracted revenue plus real detention time becoming one complete invoice, ready to review.</p>
-</div>
-<div class="container">
-  <figure class="video-feature">
-    <div class="media-visual video-visual">
-      <video controls preload="none" poster="/assets/videos/earned-revenue-invoice-demo-poster.jpg?v=humanv3" playsinline>
-        <source src="/assets/videos/earned-revenue-invoice-demo.mp4?v=humanv3" type="video/mp4">
-        Your browser doesn't support embedded video. <a href="/assets/videos/earned-revenue-invoice-demo.mp4?v=humanv3">Download the video</a>.
-      </video>
+    <div class="hero__five">
+      <p class="hero__five-title"><b>Every load has five numbers.</b> ChargeGuard shows all five side by side, so you can see what is still owed. <span class="dtag">Example load: Tarvelle Logistics</span></p>
+      <ol class="five" data-five>
+        <li class="five__item" data-n="contracted"><span class="five__k">Contracted</span><span class="five__v">$2,225.00</span><span class="five__s">What the rate con says</span></li>
+        <li class="five__item" data-n="earned"><span class="five__k">Earned</span><span class="five__v">$2,325.75</span><span class="five__s">What happened at the dock</span></li>
+        <li class="five__item" data-n="invoiced"><span class="five__k">Invoiced</span><span class="five__v">$2,325.75</span><span class="five__s">What you billed</span></li>
+        <li class="five__item" data-n="paid"><span class="five__k">Paid</span><span class="five__v">$2,225.00</span><span class="five__s">What came in</span></li>
+        <li class="five__item five__item--out" data-n="outstanding"><span class="five__k">Outstanding</span><span class="five__v">$100.75</span><span class="five__s">Still owed on this load</span></li>
+      </ol>
     </div>
-    <figcaption>Contracted revenue, plus what actually happened at the dock, equals what the load earned -- combined into one complete invoice, ready to review, not a separate claim. <a href="/product#see-it-in-action">See all four product walkthroughs on the Product page &rarr;</a></figcaption>
-  </figure>
-</div></section>
-
-<section id="pricing-snapshot" class="section section-dark"><div class="container narrow section-head centered">
-  <p class="eyebrow">Founding Pricing</p>
-  <h2>From $17/Month</h2>
-  <p class="section-lede" style="margin:14px auto 0;">Priced by fleet size, not by feature. Every plan gets the real product. 30-day free trial, no card required, rate locked for your first 12 months.</p>
-  <div class="centered" style="margin-top:30px;"><a class="btn btn-primary" href="/pricing" data-umami-event="cta_click" data-umami-event-cta="see_pricing" data-umami-event-page="home">See Full Pricing</a></div>
-</div></section>
-
-<section id="faq" class="section section-white"><div class="container narrow section-head centered">
-  <h2>Frequently Asked Questions</h2>
-</div>
-<div class="container narrow">
-  <div class="faq-list">
-      <details><summary>Is ChargeGuard a TMS?</summary><p>No. ChargeGuard doesn't dispatch loads or replace your TMS. It focuses on the money: making sure what a load earned is correctly identified, billed, and accounted for. Keep the tools you already use for dispatch.</p></details>
-      <details><summary>What does ChargeGuard actually do?</summary><p>ChargeGuard reads your rate confirmation to determine what a load should pay, captures what actually happened at each stop (including detention, layover, TONU, and lumper evidence), builds the complete freight and accessorial invoice, tracks what was paid, and flags what's still missing -- including short pays.</p></details>
-      <details><summary>Do I need an ELD or TMS integration?</summary><p>No. ChargeGuard works from an uploaded or photographed rate confirmation, the driver app, and manual entry -- nothing else to install or connect.</p></details>
-      <details><summary>Does it just do detention claims, or the full invoice?</summary><p>The full invoice. Contracted linehaul and FSC alongside every legitimate accessorial charge, on one documented invoice -- not a separate detention-only claim.</p></details>
-      <details><summary>Can it catch a short pay?</summary><p>Yes. When a broker pays less than the invoice, ChargeGuard detects the gap and opens a recovery case so it's tracked, not forgotten.</p></details>
-      <details><summary>How much does ChargeGuard cost?</summary><p>ChargeGuard operates on a tiered flat-rate monthly subscription model banded by fleet size, under Founding Pricing: $17/month for 1-5 trucks, $39/month for 6-15 trucks, $79/month for 16-50 trucks, and $149/month for 51-150 trucks. Fleets of 151+ trucks are custom/contact pricing. Founding Pricing locks in your rate for your first 12 months.</p></details>
-      <details><summary>Is there a contract or commitment period?</summary><p>No. ChargeGuard operates on a month-to-month basis with no long-term contracts. You can cancel at any time.</p></details>
   </div>
-  <div class="centered" style="margin-top:28px;"><a href="/faq" class="btn btn-secondary">See All FAQs</a></div>
-</div></section>
 
-<section id="cta-section" class="section section-dark"><div class="container narrow final-cta">
-  <h2>Know Where Your Money Stands -- Start Your Free Trial Today</h2>
-  <p class="section-lede">Available now -- no waitlist, no sales call required to get started.</p>
-  <a class="btn btn-primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_footer" data-umami-event-page="home">Start Your 30-Day Free Trial</a>
-  <p class="hero-note">No credit card required. Cancel anytime. You'll talk to the people who built it -- not a call center.</p>
-</div></section>
+</section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <img src="/logo-text-mark.png" alt="ChargeGuard by Qiyadon" class="footer-brand-img">
-        <p>ChargeGuard by Qiyadon -- revenue assurance for small-to-midsize US trucking carriers, from rate confirmation to reconciled payment.</p>
-      </div>
-      <div class="footer-spacer" aria-hidden="true"></div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-of-service">Terms of Service</a>
-        <a href="/cancellation-refund-policy">Cancellation &amp; Refund Policy</a>
-        <a href="/ownership-statement">Ownership Statement</a>
+<!-- ================= STORY: one load, chapter by chapter ================= -->
+<section class="story theme-dark lit edge-top" id="story" aria-labelledby="story-h">
+  <h2 class="sr-only" id="story-h">How ChargeGuard follows one load's money</h2>
+  <div class="wrap story__grid">
+    <nav class="rail" aria-label="Workflow steps">
+      <p class="rail__title">One load, six steps</p>
+      <ol>
+        <li><a href="#s-contract" data-rail="2">Contract</a></li>
+        <li><a href="#s-ratecon" data-rail="3">Rate con</a></li>
+        <li><a href="#s-taps" data-rail="4">Taps</a></li>
+        <li><a href="#s-detention" data-rail="5">Detention</a></li>
+        <li><a href="#s-invoice" data-rail="6">Invoice</a></li>
+        <li><a href="#s-payment" data-rail="7">Payment</a></li>
+        <span class="rail__fill" aria-hidden="true"></span>
+      </ol>
+    </nav>
+
+    <div class="story__chapters">
+
+      <article class="chap" id="s-where" data-ch="0">
+        <div class="chap__copy">
+          <h3 class="t-h2">The money on one load sits in four places</h3>
+          <div class="prose muted">
+            <p>The rate con is in the cab. The detention terms are on page 4 of a broker contract, in an old email. The dock times are in your driver's head. The payment shows up in the factoring portal weeks later.</p>
+          </div>
+        </div>
+        <figure class="chap__fig" data-fig="scatter">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <div class="scatter">
+            <div class="frag f-a"><p class="doc__kind">Rate confirmation</p><p>Linehaul <span class="v">$1,850.00</span></p><p>Fuel surcharge <span class="v">$375.00</span></p><span class="frag__where">In the cab</span></div>
+            <div class="frag f-b"><p class="doc__kind">Broker contract, page 4</p><p>Free time <span class="v">2 h</span></p><p>After that <span class="v">$65/h</span></p><span class="frag__where">In an old email</span></div>
+            <div class="frag frag--note f-c"><p class="hand">in ~9? out quarter to 1?</p><span class="frag__where">In the driver's head</span></div>
+            <div class="frag frag--csv f-d"><p class="doc__kind">Factoring portal</p><code>Tarvelle Logistics · <b>2,225.00</b></code><span class="frag__where">Weeks later</span></div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="chap" id="s-seen" data-ch="1">
+        <div class="chap__copy">
+          <h3 class="t-h2">Most carriers only see what got paid</h3>
+          <div class="prose muted">
+            <p>A payment of $2,225.00 lands. The rate con said $2,225.00, so the load looks settled. The detention nobody billed never shows up as missing.</p>
+          </div>
+          <p class="cite">Waiting adds up: OOIDA members reported about 14.3 hours a week waiting to load and unload. <a class="link" href="https://landline.media/ooida-foundation-releases-freight-rate-detention-time-survey-results/" rel="noopener">Land Line, Feb 2024</a></p>
+        </div>
+        <figure class="chap__fig" data-fig="seen">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <div class="slab seen">
+            <p class="seen__title">What most carriers see</p>
+            <dl class="seen__five">
+              <div><dt>Contracted</dt><dd class="nt">not tracked</dd></div>
+              <div><dt>Earned</dt><dd class="nt">not tracked</dd></div>
+              <div><dt>Invoiced</dt><dd class="nt">not tracked</dd></div>
+              <div class="is-on"><dt>Paid</dt><dd>$2,225.00</dd></div>
+              <div><dt>Outstanding</dt><dd class="nt">not tracked</dd></div>
+            </dl>
+          </div>
+        </figure>
+      </article>
+
+      <article class="chap" id="s-contract" data-ch="2">
+        <div class="chap__copy">
+          <p class="kicker"><b>1</b> Contract</p>
+          <h3 class="t-h2">The broker contract sets the terms</h3>
+          <div class="prose muted">
+            <p>Upload each broker's contract once, as a PDF or a photo, or type the terms in. ChargeGuard fills in free time, the detention rate, and the layover, TONU and lumper terms. You check them and confirm before they're saved.</p>
+          </div>
+        </div>
+        <figure class="chap__fig" data-fig="contract">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <article class="doc doc--contract">
+            <p class="doc__kind">Broker contract · PDF</p>
+            <p class="doc__name">Tarvelle Logistics carrier agreement</p>
+            <div class="doc__lines"><i></i><i></i><i></i></div>
+            <dl class="fields">
+              <div class="field"><dt>Free time</dt><dd>2 h</dd><span class="hl"></span></div>
+              <div class="field"><dt>Detention</dt><dd>$65.00/h after free time</dd><span class="hl"></span></div>
+              <div class="field"><dt>Layover, TONU, lumper</dt><dd>per contract</dd><span class="hl"></span></div>
+            </dl>
+            <p class="stamp"><svg aria-hidden="true"><use href="#i-check"/></svg>Confirmed by you</p>
+          </article>
+        </figure>
+      </article>
+
+      <article class="chap" id="s-ratecon" data-ch="3">
+        <div class="chap__copy">
+          <p class="kicker"><b>2</b> Rate con</p>
+          <h3 class="t-h2">The rate con gives the load and the linehaul</h3>
+          <div class="prose muted">
+            <p>Snap or upload the rate confirmation. ChargeGuard reads the load details, linehaul, fuel surcharge and any flat fees printed on it. Detention terms come from the contract, never from the rate con.</p>
+          </div>
+        </div>
+        <figure class="chap__fig" data-fig="ratecon">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <article class="doc doc--ratecon">
+            <p class="doc__kind">Rate confirmation · photo</p>
+            <p class="doc__name">Load · Stop 1 to Stop 2</p>
+            <div class="doc__lines"><i></i><i></i></div>
+            <dl class="fields">
+              <div class="field"><dt>Linehaul</dt><dd>$1,850.00</dd><span class="hl"></span></div>
+              <div class="field"><dt>Fuel surcharge</dt><dd>$375.00</dd><span class="hl"></span></div>
+              <div class="field field--quiet"><dt>Detention terms</dt><dd>from the contract</dd></div>
+            </dl>
+            <p class="doc__sum"><span>Contracted</span><b>$2,225.00</b></p>
+          </article>
+        </figure>
+      </article>
+
+      <article class="chap" id="s-taps" data-ch="4">
+        <div class="chap__copy">
+          <p class="kicker"><b>3</b> Driver taps</p>
+          <h3 class="t-h2">Two taps at the dock become the evidence</h3>
+          <div class="prose muted">
+            <p>At each stop your driver taps “Mark arrived” and “Mark departed” in the ChargeGuard driver app and adds a photo. Each tap carries its timestamp. The dock times come from these taps, not from GPS tracking.</p>
+          </div>
+        </div>
+        <figure class="chap__fig" data-fig="taps">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <div class="taps">
+            <div class="slab tap"><span class="tap__photo"><img src="/assets/v2/img/tap-arrived.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span><span class="tap__k">Arrived · Stop 2</span><b class="tap__t">9:12 AM</b><span class="tap__m">Photo attached</span></span></div>
+            <div class="slab tap tap--out"><span class="tap__photo"><img src="/assets/v2/img/tap-departed.jpg" alt="" width="160" height="160" loading="lazy" decoding="async"></span><span><span class="tap__k">Departed · Stop 2</span><b class="tap__t">12:45 PM</b><span class="tap__m">Photo attached</span></span></div>
+            <div class="dwell"><span class="free">2 h free</span><span class="det">1 h 33 min</span></div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="chap chap--long" id="s-detention" data-ch="5">
+        <div class="chap__copy">
+          <p class="kicker"><b>4</b> Detention</p>
+          <h3 class="t-h2">Detention from the exact recorded times</h3>
+          <div class="prose muted">
+            <p>Tarvelle gives 2 hours free, then $65 an hour. Your driver was at the dock 3 h 33 min, so 1 h 33 min is billable: <strong>$100.75</strong>. ChargeGuard works out detention from the exact arrival and departure times, with no rounding. If your contract rounds billable time, change the amount on the charge line before you send the claim; the change and your reason are recorded.</p>
+          </div>
+          <dl class="compare">
+            <div class="is-main"><dt>Billed to the exact minute</dt><dd>$100.75</dd></div>
+            <div><dt>Rounded down to whole hours</dt><dd>$65.00</dd></div>
+            <div><dt>Never invoiced</dt><dd>$0.00</dd></div>
+          </dl>
+          <p class="chap__note">Layover, TONU and lumper are worked out the same way, from the terms in that broker's contract.</p>
+        </div>
+        <figure class="chap__fig" data-fig="clock">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <div class="dock" data-clock-root>
+            <div class="clock"><svg viewBox="0 0 240 240"><use href="#i-clock"/>
+              <circle class="clock__free" data-clk="free" cx="120" cy="120" r="84" pathLength="720" stroke-dasharray="120 720" stroke-dashoffset="0" transform="rotate(186 120 120)"/>
+              <circle class="clock__det" data-clk="det" cx="120" cy="120" r="84" pathLength="720" stroke-dasharray="93 720" stroke-dashoffset="0" transform="rotate(246 120 120)"/>
+              <line class="clock__mark" x1="91.5" y1="56.1" x2="80.1" y2="30.5"/>
+              <g data-clk="hh" transform="rotate(22.5 120 120)"><line class="clock__hand-h" x1="120" y1="132" x2="120" y2="66"/></g>
+              <g data-clk="mh" transform="rotate(270 120 120)"><line class="clock__hand-m" x1="120" y1="136" x2="120" y2="42"/></g>
+              <circle class="clock__pin" cx="120" cy="120" r="6"/>
+            </svg></div>
+            <div class="dock__side">
+              <div class="clock-read clock-read--big">
+                <span class="clock-read__now">Dock clock <b data-clk="now">12:45 PM</b></span>
+                <span class="clock-read__k" data-clk="label">Detention</span>
+                <b class="clock-read__min" data-clk="min">1 h 33 min</b>
+                <b class="clock-read__usd" data-clk="usd">$100.75</b>
+              </div>
+              <dl class="clock-legend">
+                <div><dt>Arrived</dt><dd>9:12 AM</dd></div>
+                <div class="free"><dt>Free time ends</dt><dd>11:12 AM</dd></div>
+                <div class="det"><dt>Departed</dt><dd>12:45 PM</dd></div>
+              </dl>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="chap" id="s-invoice" data-ch="6">
+        <div class="chap__copy">
+          <p class="kicker"><b>5</b> Invoice</p>
+          <h3 class="t-h2">One invoice, with the evidence attached</h3>
+          <div class="prose muted">
+            <p>Linehaul, fuel surcharge and detention go on one invoice. The taps, the photos and the contract terms sit behind every line, so if the broker disputes the detention, the claim is ready.</p>
+          </div>
+        </div>
+        <figure class="chap__fig" data-fig="invoice">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <article class="doc invoice">
+            <header class="invoice__head">
+              <div><p class="doc__kind">Invoice · one per load</p><p class="doc__name">Tarvelle Logistics</p></div>
+              <span class="pill pill--paper">Ready to send</span>
+            </header>
+            <div class="invoice__lines">
+              <p class="iline"><span>Linehaul</span><b>$1,850.00</b></p>
+              <p class="iline"><span>Fuel surcharge</span><b>$375.00</b></p>
+              <p class="iline"><span>Detention</span><b>$100.75</b><em>1 h 33 min × $65/h, after 2 h free</em></p>
+              <p class="iline iline--total"><span>Total</span><b>$2,325.75</b></p>
+            </div>
+            <ul class="attach">
+              <li><svg aria-hidden="true"><use href="#i-clip"/></svg>Arrived 9:12 AM</li>
+              <li><svg aria-hidden="true"><use href="#i-clip"/></svg>Departed 12:45 PM</li>
+              <li><svg aria-hidden="true"><use href="#i-clip"/></svg>2 photos</li>
+              <li><svg aria-hidden="true"><use href="#i-clip"/></svg>Contract terms</li>
+            </ul>
+          </article>
+        </figure>
+      </article>
+
+      <article class="chap" id="s-payment" data-ch="7">
+        <div class="chap__copy">
+          <p class="kicker"><b>6</b> Payment</p>
+          <h3 class="t-h2">Payments confirmed, short pays found</h3>
+          <div class="prose muted">
+            <p>Import the CSV from your bank or factoring company. ChargeGuard suggests the matching load for each payment, using the load number or the exact amount and payer name, and you confirm it. Here $2,225.00 came in against $2,325.75, so the load shows $100.75 still owing, and the short-pay check points to the unpaid detention line.</p>
+          </div>
+        </div>
+        <figure class="chap__fig" data-fig="payment">
+          <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+          <div class="pay">
+            <div class="slab remit">
+              <p class="remit__file"><span>remittance.csv</span><span>Suggested match · confirmed</span></p>
+              <p class="remit__row"><span>Tarvelle Logistics, payment</span><b>2,225.00</b></p>
+              <p class="remit__match"><span>Invoiced</span><b>$2,325.75</b></p>
+              <p class="flag"><svg aria-hidden="true"><use href="#i-flag"/></svg>Short pay found<span class="num">$100.75</span></p>
+            </div>
+            <section class="slab ledger ledger--full" data-ledger>
+              <header class="ledger__head">
+                <div class="ledger__title"><span>Load record</span><strong>Tarvelle Logistics</strong></div>
+                <div class="ledger__state">
+                  <span class="pill" data-st="seen">What most carriers see</span>
+                  <span class="pill" data-st="building">Building</span>
+                  <span class="pill" data-st="invoiced">Invoiced</span>
+                  <span class="pill pill--red" data-st="short">Short-paid</span>
+                </div>
+              </header>
+              <div class="ledger__body">
+                <div class="ledger__rows">
+                  <div class="lrow" data-row="terms"><span>Contract terms</span><span class="cell"><span class="ph">–</span><span class="v">2 h free, $65/h</span></span></div>
+                  <div class="lrow" data-row="lh"><span>Linehaul</span><span class="cell"><span class="ph">–</span><span class="v">$1,850.00</span></span></div>
+                  <div class="lrow" data-row="fsc"><span>Fuel surcharge</span><span class="cell"><span class="ph">–</span><span class="v">$375.00</span></span></div>
+                  <div class="lrow" data-row="dock"><span>Dock times</span><span class="cell"><span class="ph">–</span><span class="v">9:12 AM to 12:45 PM</span></span></div>
+                  <div class="lrow" data-row="det"><span>Detention</span><span class="cell"><span class="ph">–</span><span class="v">$100.75</span></span><em>1 h 33 min × $65/h</em></div>
+                </div>
+                <div class="ledger__five">
+                  <div class="lrow" data-n="contracted"><span>Contracted</span><span class="cell"><span class="ph nt">not tracked</span><span class="ph">–</span><span class="v">$2,225.00</span></span></div>
+                  <div class="lrow" data-n="earned"><span>Earned</span><span class="cell"><span class="ph nt">not tracked</span><span class="ph">–</span><span class="v">$2,325.75</span></span></div>
+                  <div class="lrow" data-n="invoiced"><span>Invoiced</span><span class="cell"><span class="ph nt">not tracked</span><span class="ph">–</span><span class="v">$2,325.75</span></span></div>
+                  <div class="lrow" data-n="paid"><span>Paid</span><span class="cell"><span class="ph nt">not tracked</span><span class="ph">–</span><span class="v">$2,225.00</span></span></div>
+                  <div class="lrow lrow--red" data-n="outstanding"><span>Outstanding</span><span class="cell"><span class="ph nt">not tracked</span><span class="ph">–</span><span class="v">$100.75</span></span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </figure>
+      </article>
+    </div>
+
+    <div class="stage-col" aria-hidden="true">
+      <div class="stage" id="stage">
+        <span class="dtag stage__tag">Workflow diagram · not an app screen</span>
+        <div class="stage__work"></div>
+        <div class="stage__record"></div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Qiyadon. ChargeGuard -- revenue assurance for small carriers.</span>
+  </div>
+</section>
+
+<!-- ================= REAL PRODUCT ================= -->
+<section class="section theme-light lit" id="real-app" aria-labelledby="films-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="rtag">Real ChargeGuard screens · demo data</p>
+      <h2 class="t-h2" id="films-h">The real app, on screen</h2>
+      <p>Eight short recordings of ChargeGuard itself, using demo data from other loads. The diagrams above explain the workflow; these are the screens you'll use.</p>
+    </div>
+    <div class="films" data-films>
+      <div class="films__list" role="tablist" aria-label="Product recordings" aria-orientation="vertical" data-orient="(max-width: 1023px)">
+        <button class="films__tab" role="tab" id="ft-1" aria-controls="fp-1" aria-selected="true" type="button"><span class="films__n" aria-hidden="true">01</span><b>Rate con to contracted revenue</b><span class="films__dur"><span class="sr-only">, </span>0:43</span></button>
+        <button class="films__tab" role="tab" id="ft-2" aria-controls="fp-2" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">02</span><b>Broker contract terms</b><span class="films__dur"><span class="sr-only">, </span>0:47</span></button>
+        <button class="films__tab" role="tab" id="ft-3" aria-controls="fp-3" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">03</span><b>Driver app: two taps</b><span class="films__dur"><span class="sr-only">, </span>0:41</span></button>
+        <button class="films__tab" role="tab" id="ft-4" aria-controls="fp-4" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">04</span><b>Arrival, departure and a photo</b><span class="films__dur"><span class="sr-only">, </span>0:54</span></button>
+        <button class="films__tab" role="tab" id="ft-5" aria-controls="fp-5" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">05</span><b>One complete invoice</b><span class="films__dur"><span class="sr-only">, </span>0:48</span></button>
+        <button class="films__tab" role="tab" id="ft-6" aria-controls="fp-6" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">06</span><b>Payment matching</b><span class="films__dur"><span class="sr-only">, </span>0:50</span></button>
+        <button class="films__tab" role="tab" id="ft-7" aria-controls="fp-7" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">07</span><b>Detention claim tracking</b><span class="films__dur"><span class="sr-only">, </span>0:47</span></button>
+        <button class="films__tab" role="tab" id="ft-8" aria-controls="fp-8" aria-selected="false" tabindex="-1" type="button"><span class="films__n" aria-hidden="true">08</span><b>Photo to paid claim</b><span class="films__dur"><span class="sr-only">, </span>1:14</span></button>
+      </div>
+      <div class="films__panels">
+        <div class="films__panel" role="tabpanel" id="fp-1" aria-labelledby="ft-1">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/rate-confirmation-to-contracted-revenue-demo-ui-poster.jpg" aria-label="Recording: reading a rate confirmation into contracted revenue" data-film data-autoplay><source src="/assets/videos/rate-confirmation-to-contracted-revenue-demo-720p.mp4#t=2.4" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/rate-confirmation-to-contracted-revenue-demo.mp4?v=20261211#t=2.4" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="43" step="0.1" value="0" aria-label="Position in “Rate con to contracted revenue”" aria-valuetext="0:00 of 0:43" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:43</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Rate con to contracted revenue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Rate con to contracted revenue</b><span class="num">0:43</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>The rate con gives load, linehaul and fuel. Detention terms on screen come from the broker contract.</p>
+              <a class="link film__more" href="/product#rate-con">See it in the product tour: 02 Rate con reading<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-2" aria-labelledby="ft-2">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/broker-detention-terms-demo-ui-poster.jpg" aria-label="Recording: storing a broker's detention terms from its contract" data-film data-autoplay><source src="/assets/videos/broker-detention-terms-demo-720p.mp4#t=7.1" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/broker-detention-terms-demo.mp4?v=20261211#t=7.1" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="47" step="0.1" value="0" aria-label="Position in “Broker contract terms”" aria-valuetext="0:00 of 0:47" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:47</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Broker contract terms"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Broker contract terms</b><span class="num">0:47</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>The contract's free time, detention, layover, TONU and lumper terms land in a form you check and edit before saving.</p>
+              <a class="link film__more" href="/product#should-pay">See it in the product tour: 01 Broker contracts<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-3" aria-labelledby="ft-3">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/driver-app-two-taps-demo-ui-poster.jpg" aria-label="Recording: the driver app, starting a trip and marking each stop" data-film data-autoplay><source src="/assets/videos/driver-app-two-taps-demo-720p.mp4#t=4.9" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/driver-app-two-taps-demo.mp4#t=4.9" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="41" step="0.1" value="0" aria-label="Position in “Driver app: two taps”" aria-valuetext="0:00 of 0:41" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:41</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Driver app: two taps"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Driver app: two taps</b><span class="num">0:41</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>The driver signs in with a PIN, sees only their own trips and taps one large button at each stop.</p>
+              <a class="link film__more" href="/product#driver-app-and-security">See it in the product tour: 03 Driver app<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-4" aria-labelledby="ft-4">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/driver-arrival-departure-evidence-demo-ui-poster.jpg" aria-label="Recording: arrival, departure and an evidence photo from the stop" data-film data-autoplay><source src="/assets/videos/driver-arrival-departure-evidence-demo-720p.mp4#t=2.4" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/driver-arrival-departure-evidence-demo.mp4#t=2.4" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="54" step="0.1" value="0" aria-label="Position in “Arrival, departure and a photo”" aria-valuetext="0:00 of 0:54" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:54</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Arrival, departure and a photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Arrival, departure and a photo</b><span class="num">0:54</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>Arrival and departure each get a timestamp, and the evidence photo appears on the same stop in the office view.</p>
+              <a class="link film__more" href="/product#driver-app-and-security">See it in the product tour: 03 Driver app<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-5" aria-labelledby="ft-5">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/earned-revenue-invoice-demo-ui-poster.jpg" aria-label="Recording: contracted revenue and real detention time becoming one complete invoice in ChargeGuard" data-film data-autoplay><source src="/assets/videos/earned-revenue-invoice-demo-720p.mp4#t=2.4" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/earned-revenue-invoice-demo.mp4#t=2.4" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="48" step="0.1" value="0" aria-label="Position in “One complete invoice”" aria-valuetext="0:00 of 0:48" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:48</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: One complete invoice"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>One complete invoice</b><span class="num">0:48</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>Earned rises above Contracted once detention from the stop times is added, and the invoice carries both.</p>
+              <a class="link film__more" href="/product#detention">See it in the product tour: 04 Detention<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-6" aria-labelledby="ft-6">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/payment-reconciliation-demo-ui-poster.jpg" aria-label="Recording: two payments recorded against one invoice until it is reconciled" data-film data-autoplay><source src="/assets/videos/payment-reconciliation-demo-720p.mp4#t=2.4" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/payment-reconciliation-demo.mp4#t=2.4" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="50" step="0.1" value="0" aria-label="Position in “Payment matching”" aria-valuetext="0:00 of 0:50" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:50</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Payment matching"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Payment matching</b><span class="num">0:50</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>Two payments are recorded against one invoice; Outstanding reaches $0.00 only when they add up.</p>
+              <a class="link film__more" href="/product#what-paid">See it in the product tour: 06 Payments and short pays<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-7" aria-labelledby="ft-7">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/claims-tracking-dashboard-demo-ui-poster.jpg" aria-label="Recording: tracking a detention claim from sent to paid" data-film data-autoplay><source src="/assets/videos/claims-tracking-dashboard-demo-720p.mp4#t=6.6" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/claims-tracking-dashboard-demo.mp4#t=6.6" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="47" step="0.1" value="0" aria-label="Position in “Detention claim tracking”" aria-valuetext="0:00 of 0:47" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 0:47</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Detention claim tracking"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Detention claim tracking</b><span class="num">0:47</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>Each claim shows what has been recovered and what is still outstanding.</p>
+              <a class="link film__more" href="/product#what-earned">See it in the product tour: 05 Invoice and claim<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="films__panel" role="tabpanel" id="fp-8" aria-labelledby="ft-8">
+          <figure class="film" data-fwrap>
+            <div class="film__frame"><video controls muted playsinline preload="none" width="1920" height="1080" poster="/assets/videos/photo-to-paid-claim-demo-ui-poster.jpg" aria-label="Recording: one load from a photographed rate con to a paid detention claim" data-film data-autoplay><source src="/assets/videos/photo-to-paid-claim-demo-720p.mp4#t=14.8" type="video/mp4" media="(max-width: 1023px)" data-small><source src="/assets/videos/photo-to-paid-claim-demo.mp4#t=14.8" type="video/mp4"></video><span class="film__hint" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap to enlarge</span></div>
+            <div class="film__bar" data-fbar hidden>
+              <button type="button" class="fbtn" data-fctl="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Play</span></button>
+              <button type="button" class="fbtn" data-fctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
+              <input class="film__seek" type="range" min="0" max="74" step="0.1" value="0" aria-label="Position in “Photo to paid claim”" aria-valuetext="0:00 of 1:14" data-fseek>
+              <span class="film__time" aria-hidden="true"><span data-ftime>0:00</span> / 1:14</span>
+              <button type="button" class="fbtn fbtn--full" data-fctl="full" aria-label="Full screen: Photo to paid claim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+            </div>
+            <figcaption class="film__cap">
+              <p class="film__name"><b>Photo to paid claim</b><span class="num">1:14</span></p>
+              <p class="film__notice"><span class="film__k">What to notice</span>One load end to end: a photographed rate con, the driver's taps, the invoice and the claim.</p>
+              <a class="link film__more" href="/product#what-earned">See it in the product tour: 05 Invoice and claim<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSE: the short-paid load resolves ================= -->
+<section class="close theme-dark lit edge-top" id="start" aria-labelledby="close-h">
+  <div class="wrap close__grid">
+    <div class="close__copy">
+      <p class="eyebrow">The same load, the next day</p>
+      <h2 class="t-h2" id="close-h">You did the work.<br> Know what you’re still owed.</h2>
+      <p class="lead">ChargeGuard keeps track of what you earned, what you billed and what you received, so outstanding charges stay in sight.</p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_footer" data-umami-event-page="home">Try ChargeGuard on one real load<svg class="arw" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="/pricing" data-umami-event="cta_click" data-umami-event-cta="see_pricing" data-umami-event-page="home">See pricing</a>
+      </div>
+      <ul class="facts" aria-label="Trial terms">
+        <li>30 days free</li><li>No credit card</li><li>No automatic charge</li>
+      </ul>
+      <ol class="close__first" aria-label="Your first load">
+        <li><b>1</b> Add the broker's terms: upload the contract or type them in.</li>
+        <li><b>2</b> Snap the rate con for the load.</li>
+        <li><b>3</b> Your driver taps “Mark arrived” and “Mark departed”. You check the invoice before anything is sent.</li>
+      </ol>
+    </div>
+
+    <figure class="close__fig" data-close aria-labelledby="close-cap">
+      <figcaption class="dtag">Workflow diagram · not an app screen</figcaption>
+      <p class="sr-only" id="close-cap">Diagram of the Tarvelle Logistics load record closing. December 8: the payment is matched to the load, confirmed by you, and $100.75 shows as still owing. December 9: the claim is sent with the stop times and contract terms. The load stays open with $100.75 outstanding until it is paid or closed.</p>
+      <div class="slab ledger close__rec" aria-hidden="true">
+        <header class="ledger__head">
+          <div class="ledger__title"><span>Load record</span><strong>Tarvelle Logistics</strong></div>
+          <div class="ledger__state">
+            <span class="pill pill--red close__st-short">Short-paid</span>
+            <span class="pill close__st-paid">Claim sent · open</span>
+          </div>
+        </header>
+        <ol class="close__log">
+          <li><time>Dec 8</time><span>Payment match confirmed, short pay found</span><b class="num">$100.75</b></li>
+          <li><time>Dec 9</time><span>Claim sent with stop times and contract terms</span></li>
+          <li><time>Now</time><span>Open until it’s paid or you close it</span><b class="num close__open">$100.75</b></li>
+        </ol>
+        <div class="close__sum">
+          <div><span>Invoiced</span><b class="num">$2,325.75</b></div>
+          <div><span>Paid</span><b class="num">$2,225.00</b></div>
+          <div class="close__out"><span>Outstanding</span><b class="num close__open">$100.75</b></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="wrap close__more">
+    <p class="close__plans-h"><b>Plans by fleet size</b> · month to month, cancel any time, founding price locked for your first 12 paid months</p>
+    <ul class="close__plans">
+      <li><span>Starter</span><small>1–5 trucks</small><b class="num">$17</b></li>
+      <li><span>Small Fleet</span><small>6–15 trucks</small><b class="num">$39</b></li>
+      <li><span>Growth</span><small>16–50 trucks</small><b class="num">$79</b></li>
+      <li><span>Scale</span><small>51–150 trucks</small><b class="num">$149</b></li>
+      <li><span>Enterprise</span><small>151+ trucks</small><a class="link" href="/contact">Contact us</a></li>
+    </ul>
+    <p class="close__calc">Waiting at a dock right now? <a class="link" href="/detention-pay-calculator" data-umami-event="cta_click" data-umami-event-cta="try_calculator" data-umami-event-page="home">Try the detention pay calculator</a></p>
+  </div>
+</section>
+</main>
+
+<!-- footer: same markup as /assets/v2/footer.html -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79" loading="lazy"></a>
+        <p>Freight billing and revenue tracking for small trucking carriers. It doesn't dispatch loads.</p>
+      </div>
+      <nav aria-labelledby="ft-product"><h2 id="ft-product">Product</h2><ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/detention-pay-calculator">Detention pay calculator</a></li>
+        <li><a href="/diagnostic">Revenue leak diagnostic</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-guides"><h2 id="ft-guides">Guides</h2><ul>
+        <li><a href="/guides">All guides</a></li>
+        <li><a href="/how-to-file-a-detention-claim">Filing a detention claim</a></li>
+        <li><a href="/how-to-avoid-detention-claim-disputes">Avoiding detention disputes</a></li>
+        <li><a href="/layover-vs-tonu-vs-lumper-fees">Layover, TONU and lumper fees</a></li>
+        <li><a href="/why-detention-terms-vary-by-broker">Why terms vary by broker</a></li>
+        <li><a href="/detention-pay-rates-owner-operators-small-fleets">Detention pay rates</a></li>
+        <li><a href="/content/why-carriers-dont-collect-detention-pay">Why detention goes uncollected</a></li>
+        <li><a href="/compare/chargeguard-vs-manual-spreadsheet-tracking">ChargeGuard and spreadsheets</a></li>
+        <li><a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard gets your data</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/ownership-statement">Ownership statement</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Qiyadon</span>
+      <ul>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms-of-service">Terms of service</a></li>
+        <li><a href="/cancellation-refund-policy">Cancellation and refunds</a></li>
+      </ul>
     </div>
   </div>
 </footer>

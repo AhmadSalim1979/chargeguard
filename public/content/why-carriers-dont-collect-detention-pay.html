@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Why Detention Pay Often Goes Uncollected — ChargeGuard</title>
   <meta name="description" content="Discover why small trucking carriers often miss out on detention pay and how ChargeGuard helps recover what you're owed." />
   <meta name="robots" content="index, follow" />
@@ -12,12 +12,6 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chargeguard.net/content/why-carriers-dont-collect-detention-pay">
   <meta name="twitter:card" content="summary_large_image">
-  <script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2"></script>
-  <script defer src="/assets/utm-signup-passthrough.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,7 +23,7 @@
     "parentOrganization": { "@type": "Organization", "name": "Qiyadon", "url": "https://qiyadon.com/" }
   }
   </script>
-<script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -47,7 +41,7 @@
   }
 }
 </script>
-<script type="application/ld+json">
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -71,72 +65,241 @@
   ]
 }
 </script>
-  <script defer src="/assets/site.js"></script>
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="preload" href="/assets/v2/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v2/fonts/plexmono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Progressive enhancement: .js when scripts run, .motion unless the visitor asks for reduced motion.
+   If the scripts never arrive, .motion is removed so every final state shows. */
+(function (d, w) {
+  var e = d.documentElement; e.classList.add('js');
+  if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) e.classList.add('motion');
+  setTimeout(function () { if (!w.__cgMotionReady) e.classList.remove('motion'); }, 3500);
+})(document, window);
+</script>
+<link rel="stylesheet" href="/assets/v2/cg2.css">
+<link rel="stylesheet" href="/assets/v2/guides.css">
+<script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2" data-domains="chargeguard.net"></script>
+<script defer src="/assets/utm-signup-passthrough.js"></script>
+<script defer src="/assets/v2/cg2.js"></script>
+<script defer src="/assets/v2/guides.js"></script>
 </head>
-<body>
-<header class="site-header" data-header>
-  <div class="nav-shell">
-    <a href="/" class="brand"><img src="/logo-mark.png" alt="ChargeGuard by Qiyadon" class="brand-mark-img"></a>
-    <nav class="nav-links" data-nav>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
+<body class="g-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- nav: same markup as /assets/v2/nav.html -->
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="/product">Product</a>
+      <a class="nav__link" href="/pricing">Pricing</a>
+      <a class="nav__link" href="/guides" aria-current="page">Guides</a>
+      <a class="nav__link" href="/faq">FAQ</a>
+      <a class="nav__link" href="/about">About</a>
     </nav>
-    <div class="nav-cta">
-      <a href="https://app.chargeguard.net/login" class="nav-signin">Sign In</a>
-      <a href="https://app.chargeguard.net/signup" class="btn btn-primary" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start Free Trial</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://app.chargeguard.net/login">Log in</a>
+      <a class="btn btn--primary btn--sm" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start a free trial</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/guides" aria-current="page">Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul>
+      <div class="cta-row"><a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_menu_start_trial">Start a free trial</a></div>
+    </nav>
   </div>
 </header>
-<section class="section-white"><div class="container narrow content-page"><h1>Why Detention Pay Often Goes Uncollected</h1><p class="page-lede">Detention and accessorial pay often goes uncollected for small carriers. A common contributor is that documenting detention time at each stop is a manual burden dispatchers and drivers don't have time for. ChargeGuard is designed to help you organize that documentation and prepare a claim.</p><p class="publish-date"><em>Published 2026-09-02, corrected 2026-12-10</em></p><h2>The Manual Burden of Detention Claims</h2><p>Detention pay is often left uncollected because the process of documenting it is manual and time-consuming. Drivers and dispatchers are already stretched thin, making it easy to skip this step. Without immediate documentation, the evidence needed to file a claim is often lost or forgotten.</p>
-    <h2>The Cost of Missing Detention Pay</h2><p>While 94.5% of fleets charge detention fees, they're paid on fewer than 50% of those invoices, according to <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" target="_blank" rel="noopener">the American Transportation Research Institute's September 2024 report on truck driver detention</a>. This means small carriers are leaving real money on the table—money that could be reinvested into the business or used to cover operational costs.</p>
-    <h2>How ChargeGuard Changes the Game</h2><p>ChargeGuard takes over the manual record-keeping behind a detention claim. Drivers capture a photo of the rate confirmation for the load and stop details, then tap Start/Arrived in the app to record detention time at each stop. ChargeGuard applies the broker or shipper's contract terms — confirmed once per broker, not re-read from each rate confirmation — to calculate what's owed. No more reconstructing detention time after the fact: review the calculated claim and generate it with one click, ready for your dispatcher to send to the broker or shipper.</p>
-    <h2>Recover What You’re Owed</h2><p>ChargeGuard helps you document every minute of detention time so a claim doesn't go missing simply because no one had time to write it up. By taking over the manual paperwork, you can focus on running your trucks while ChargeGuard prepares the claim for your dispatcher to review and send.</p></div></section>
-<div class="container narrow content-page"><p class="related-links">Related: <a href="/pricing">Pricing</a> &middot; <a href="/product">Product</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard Gets Your Data</a></p></div>
-<section class="section-alt"><div class="container narrow section-head centered">
-  <h2>Frequently Asked Questions</h2>
-</div>
-<div class="container narrow">
-  <div class="faq-list">
-      <details><summary>How does ChargeGuard differ from manual detention tracking?</summary><p>ChargeGuard replaces manual tracking with a guided process: drivers record detention time with two taps in the app, and ChargeGuard applies your stored broker or shipper contract terms to calculate what's owed. You review and generate the claim, ready for your dispatcher to send. Manual tracking instead relies on drivers or dispatchers to remember and record detention time by hand, which is often overlooked or forgotten.</p></details>
-      <details><summary>Is ChargeGuard compatible with my existing systems?</summary><p>ChargeGuard works independently of your current systems. Drivers use the ChargeGuard app to capture detention time, and the platform calculates claims based on the broker’s or shipper’s contract terms you've confirmed for that broker—no complex setup required.</p></details>
+<div class="g-progress" aria-hidden="true"><i></i></div>
+
+<main id="main">
+<header class="g-head theme-dark lit">
+  <div class="wrap g-head__grid">
+    <div class="g-head__text">
+      <p class="g-crumb"><a href="/guides">Guides</a><span aria-hidden="true">/</span><b>Collection</b></p>
+      <h1 class="g-title" id="hero-h">Why carriers&rsquo; detention pay goes uncollected</h1>
+      <p class="g-dek">Detention is easy to earn and easy to leave off the invoice. One common reason is the manual work of recording it at every stop.</p>
+      <p class="g-meta"><span>3 min read</span><span>ChargeGuard guide</span><span>Published 2 September 2026, corrected 7 September and 10 December 2026</span></p>
+    </div>
+    <aside class="g-mast" aria-label="This guide at a glance">
+      <div class="g-mast__paper">
+        <p class="g-mast__top"><span>Load slip &middot; guide 06 of 08</span><span>3 min</span></p>
+        <p class="g-mast__topic">Collection</p>
+        <p class="g-mast__fig"><b class="num">&lt;50%</b><span class="g-mast__unit">paid</span></p>
+        <p class="g-mast__cap">of detention invoices, though 94.5% of fleets charge detention.</p>
+        <p class="g-mast__src">ATRI research, September 2024</p>
+      </div>
+    </aside>
   </div>
-</div></section>
-<section class="section-white"><div class="container narrow final-cta">
-  <h2>See it for yourself</h2>
-  <p class="section-lede">Sign up for ChargeGuard and start documenting the detention pay you're owed.</p>
-  <a class="btn btn-primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_guide" data-umami-event-page="why-carriers-dont-collect-detention-pay">Start Your 30-Day Free Trial</a>
-</div></section>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">qiyadon</div>
-        <p>ChargeGuard by Qiyadon -- revenue assurance for small-to-midsize US trucking carriers, from rate confirmation to reconciled payment.</p>
-      </div>
-      <div class="footer-spacer" aria-hidden="true"></div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-of-service">Terms of Service</a>
-        <a href="/cancellation-refund-policy">Cancellation & Refund Policy</a>
-        <a href="/ownership-statement">Ownership Statement</a>
+</header>
+
+<div class="theme-light">
+  <div class="g-plate-wrap">
+    <div class="wrap g-grid">
+      <figure class="g-plate">
+        <div class="g-plate__frame"><img src="/assets/guides/detention-waiting-1256.jpg" srcset="/assets/guides/detention-waiting-720.jpg 720w, /assets/guides/detention-waiting-1256.jpg 1256w" sizes="(max-width: 760px) 100vw, 900px" width="1256" height="837" alt="A driver in a work jacket and cap waiting beside his truck at a row of loading docks" fetchpriority="high" decoding="async"></div>
+        <figcaption>A driver in a work jacket and cap waiting beside his truck at a row of loading docks</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="g-body">
+    <div class="wrap g-grid">
+      <nav class="g-toc" aria-labelledby="toc-h">
+        <p class="g-toc__title" id="toc-h">In this guide</p>
+        <ol>
+          <li><a href="#manual">Recording detention is manual work</a></li>
+          <li><a href="#research">What ATRI found about collection</a></li>
+          <li><a href="#how">Detention recorded at the dock</a></li>
+          <li><a href="#recover">Detention that reaches the invoice</a></li>
+          <li><a href="#questions">Frequently asked questions</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+        <div class="g-toc__aside">
+          <span>Work out a load&rsquo;s detention</span>
+          <a href="/detention-pay-calculator">Detention pay calculator <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h10M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </nav>
+      <div class="g-main">
+        <details class="g-toc-m">
+          <summary><span>In this guide<small>6 sections &middot; 3 min</small></span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ol>
+            <li><a href="#manual">Recording detention is manual work</a></li>
+            <li><a href="#research">What ATRI found about collection</a></li>
+            <li><a href="#how">Detention recorded at the dock</a></li>
+            <li><a href="#recover">Detention that reaches the invoice</a></li>
+            <li><a href="#questions">Frequently asked questions</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+        </details>
+        <article class="g-prose" data-read>
+<h2 id="manual">Recording detention is manual work</h2>
+<p>To bill detention, someone has to record when the truck arrived at and left each stop, look up that customer&rsquo;s free time and rate, and write the charge up. Drivers and dispatchers are busy with the load itself, so the step is easy to skip. Times not written down at the dock are hard to prove later.</p>
+<figure class="g-fig" style="max-width:720px" data-enter>
+  <div class="g-fig__frame"><img src="/assets/guides/ui-driver-stop.jpg" width="720" height="480" alt="The ChargeGuard driver app at a pickup: arrival logged at 06:32, a Mark departed button and an evidence photo upload" loading="lazy" decoding="async"></div>
+  <figcaption><span class="rtag">Real app screen</span><span>The ChargeGuard driver app at a pickup: arrival logged at 06:32, a Mark departed button and an evidence photo upload</span></figcaption>
+</figure>
+<h2 id="research">What ATRI found about collection</h2>
+<p>In its September 2024 research on truck driver detention, the American Transportation Research Institute (ATRI) found that 94.5 percent of fleets charge detention fees, but they are paid for fewer than 50 percent of those invoices.<a href="#src-1"><sup>1</sup></a> An unpaid detention invoice is revenue the load earned and the carrier never received.</p>
+<h2 id="how">Detention recorded at the dock</h2>
+<ol>
+  <li>Store each broker&rsquo;s terms once. ChargeGuard reads the free time, detention rate, layover, TONU and lumper terms from that broker&rsquo;s or shipper&rsquo;s contract, and you confirm them before they are saved.</li>
+  <li>Add the load from its rate con. A photo or upload gives the load details, linehaul, FSC and flat fees. Detention terms do not come from the rate con.</li>
+  <li>The driver taps “Mark arrived” and “Mark departed” at each stop, and can add evidence photos.</li>
+  <li>ChargeGuard calculates the detention from those times and the stored terms, and puts it on the load&rsquo;s invoice.</li>
+  <li>If the payment comes in short, the load shows what is still owed, and you can open a recovery case for it.</li>
+</ol>
+<figure class="g-slip" data-enter="doc">
+  <div class="g-slip__paper">
+    <div class="g-slip__head"><span class="g-slip__kind">Load slip &middot; Trip 54</span><span class="g-slip__name">Tarvelle Logistics</span></div>
+    <div class="g-slip__stop">
+      <div class="g-slip__row"><span>Stop 2 &middot; Receiver</span><b>3 h 33 min on site</b></div>
+      <div class="g-dwell" aria-hidden="true"><i class="free"></i><i class="det"></i></div>
+      <ol class="g-ticks"><li>Arrived<b>07:42</b></li><li>Free time ends<b>09:42</b></li><li>Departed<b>11:15</b></li></ol>
+    </div>
+    <dl class="g-slip__lines">
+      <div><dt>Linehaul<em>From the rate con</em></dt><dd>$1,850.00</dd></div>
+      <div><dt>Fuel surcharge<em>From the rate con</em></dt><dd>$375.00</dd></div>
+      <div class="is-mark"><dt>Detention, 1 h 33 min at $65/h<em>Driver taps 07:42 to 11:15 &middot; Tarvelle contract, 2 h free</em></dt><dd>$100.75</dd><span class="hl" aria-hidden="true"></span></div>
+    </dl>
+    <div class="g-slip__total"><span>Invoice total</span><b>$2,325.75</b></div>
+    <p class="g-slip__math">93 min &times; $65 &divide; 60 = <b>$100.75</b>, by the exact minute</p>
+  </div>
+  <figcaption><span class="dtag">Worked example &middot; not an app screen</span><span>A ChargeGuard trip for Tarvelle Logistics: the driver arrived at stop 2 at 07:42 and left at 11:15, the contract allows 2 hours free, and the invoice lists linehaul and fuel surcharge from the rate con and 1 h 33 min of detention at $65 an hour, $2,325.75 in all</span></figcaption>
+</figure>
+<h2 id="recover">Detention that reaches the invoice</h2>
+<p>ChargeGuard keeps the stop times, the contract terms and the invoice line together, so a detention charge is not dropped because nobody had time to write it up. You review the invoice and send it to the broker or shipper.</p>
+<p>Related: <a href="/pricing">Pricing</a> &middot; <a href="/product">Product</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard gets your data</a></p>
+<h2 id="questions">Frequently asked questions</h2>
+<div class="faq">
+      <div class="faq__item"><h3>How does ChargeGuard differ from manual detention tracking?</h3><p>With manual tracking, a driver or dispatcher has to remember to record the times and write up the charge, and it is often missed. In ChargeGuard the driver taps “Mark arrived” and “Mark departed”, and ChargeGuard calculates detention from those times and the broker&rsquo;s confirmed contract terms and adds it to the invoice.</p></div>
+      <div class="faq__item"><h3>Is ChargeGuard compatible with my existing systems?</h3><p>ChargeGuard works on its own, with nothing to install or connect. It takes the rate con by photo or upload, each broker&rsquo;s contract terms (which you confirm), the driver app and manual entry.</p></div>
+    </div>
+<h2 id="sources">Sources</h2>
+<ol class="cg-sources">
+  <li id="src-1">American Transportation Research Institute, <a href="https://truckingresearch.org/2024/09/new-research-documents-substantial-financial-and-safety-impacts-from-truck-driver-detention/" rel="noopener">&ldquo;New research documents substantial financial and safety impacts from truck driver detention&rdquo;</a>, news release, 10 September 2024.</li>
+</ol>
+        </article>
+        <aside class="g-cta" aria-labelledby="close-h">
+          <h2 id="close-h">Put detention on the invoice</h2>
+          <p>ChargeGuard works out detention from the driver&rsquo;s taps and each broker&rsquo;s confirmed terms. 30-day free trial with no card and no automatic charge.</p>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="start_trial_guide" data-umami-event-page="why-carriers-dont-collect-detention-pay">Start a free trial<svg class="arw" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h10M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="g-cta__alt">or <a class="link" href="/detention-pay-calculator">try the detention pay calculator</a></span>
+          </div>
+        </aside>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Qiyadon. ChargeGuard -- revenue assurance for small carriers.</span>
+  </div>
+</div>
+
+<section class="g-related theme-light" aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="g-related__head">
+      <p class="kicker"><b>Keep reading</b></p>
+      <h2 id="more-h">More on claims, broker terms and records</h2>
+      <p>How to file the claim, where the terms come from, and how ChargeGuard compares with a spreadsheet.</p>
+    </div>
+    <ul class="g-rel">
+      <li data-enter style="--i:0"><a href="/how-to-file-a-detention-claim"><span class="g-rel__img"><img src="/assets/guides/file-claim-1256.jpg" srcset="/assets/guides/file-claim-720.jpg 720w, /assets/guides/file-claim-1256.jpg 1256w" sizes="(max-width: 860px) 104px, 400px" width="1256" height="837" alt="" loading="lazy" decoding="async"></span><span class="g-rel__topic">Detention claims</span><span class="g-rel__title">Filing a detention claim</span><span class="g-rel__desc">What to record, which terms to cite and why claims get rejected.</span></a></li>
+      <li data-enter style="--i:1"><a href="/why-detention-terms-vary-by-broker"><span class="g-rel__img"><img src="/assets/guides/broker-terms-1256.jpg" srcset="/assets/guides/broker-terms-720.jpg 720w, /assets/guides/broker-terms-1256.jpg 1256w" sizes="(max-width: 860px) 104px, 400px" width="1256" height="837" alt="" loading="lazy" decoding="async"></span><span class="g-rel__topic">Broker terms</span><span class="g-rel__title">Why terms vary by broker</span><span class="g-rel__desc">Free time and rates are agreed per customer. With a claim letter to copy.</span></a></li>
+      <li data-enter style="--i:2"><a href="/compare/chargeguard-vs-manual-spreadsheet-tracking"><span class="g-rel__img"><img src="/assets/guides/claims-review-1256.jpg" srcset="/assets/guides/claims-review-720.jpg 720w, /assets/guides/claims-review-1256.jpg 1256w" sizes="(max-width: 860px) 104px, 400px" width="1256" height="837" alt="" loading="lazy" decoding="async"></span><span class="g-rel__topic">Comparison</span><span class="g-rel__title">ChargeGuard and spreadsheets</span><span class="g-rel__desc">Each stage of a load&rsquo;s billing in ChargeGuard and in a spreadsheet.</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79" loading="lazy"></a>
+        <p>Freight billing and revenue tracking for small trucking carriers. It doesn't dispatch loads.</p>
+      </div>
+      <nav aria-labelledby="ft-product"><h2 id="ft-product">Product</h2><ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/detention-pay-calculator">Detention pay calculator</a></li>
+        <li><a href="/diagnostic">Revenue leak diagnostic</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-guides"><h2 id="ft-guides">Guides</h2><ul>
+        <li><a href="/guides">All guides</a></li>
+        <li><a href="/how-to-file-a-detention-claim">Filing a detention claim</a></li>
+        <li><a href="/how-to-avoid-detention-claim-disputes">Avoiding detention disputes</a></li>
+        <li><a href="/layover-vs-tonu-vs-lumper-fees">Layover, TONU and lumper fees</a></li>
+        <li><a href="/why-detention-terms-vary-by-broker">Why terms vary by broker</a></li>
+        <li><a href="/detention-pay-rates-owner-operators-small-fleets">Detention pay rates</a></li>
+        <li><a href="/content/why-carriers-dont-collect-detention-pay">Why detention goes uncollected</a></li>
+        <li><a href="/compare/chargeguard-vs-manual-spreadsheet-tracking">ChargeGuard and spreadsheets</a></li>
+        <li><a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard gets your data</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/ownership-statement">Ownership statement</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Qiyadon</span>
+      <ul>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms-of-service">Terms of service</a></li>
+        <li><a href="/cancellation-refund-policy">Cancellation and refunds</a></li>
+      </ul>
     </div>
   </div>
 </footer>

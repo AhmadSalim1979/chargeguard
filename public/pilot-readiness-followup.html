@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>A Quick Follow-Up — ChargeGuard</title>
   <meta name="description" content="A couple of quick questions to finish preparing your ChargeGuard pilot." />
   <meta name="robots" content="noindex, nofollow" />
@@ -17,10 +17,6 @@
   <meta property="og:url" content="https://chargeguard.net/pilot-readiness-followup">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://chargeguard.net/assets/og-image.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,49 +28,87 @@
     "parentOrganization": { "@type": "Organization", "name": "Qiyadon", "url": "https://qiyadon.com/" }
   }
   </script>
-  <script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2"></script>
-  <script defer src="/assets/site.js"></script>
+<link rel="icon" href="/assets/home/favicon.png" type="image/png">
+<link rel="preload" href="/assets/v2/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/v2/fonts/plexmono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Progressive enhancement: .js when scripts run, .motion unless the visitor asks for reduced motion.
+   If the motion scripts never arrive, .motion is removed so every final state shows. */
+(function (d, w) {
+  var e = d.documentElement; e.classList.add('js');
+  if (!w.matchMedia('(prefers-reduced-motion: reduce)').matches) e.classList.add('motion');
+  setTimeout(function () { if (!w.__cgMotionReady) e.classList.remove('motion'); }, 3500);
+})(document, window);
+</script>
+<link rel="stylesheet" href="/assets/v2/cg2.css">
+<link rel="stylesheet" href="/assets/v2/legalflows.css">
+<meta name="theme-color" content="#0a0f1c">
+<script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2" data-domains="chargeguard.net"></script>
+<script defer src="/assets/utm-signup-passthrough.js"></script>
+<script defer src="/assets/v2/cg2.js"></script>
+<script defer src="/assets/v2/legalflows.js"></script>
 </head>
-<body>
-<header class="site-header" data-header>
-  <div class="nav-shell">
-    <a href="/" class="brand"><img src="/logo-mark.png" alt="ChargeGuard by Qiyadon" class="brand-mark-img"></a>
-    <nav class="nav-links" data-nav>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
+<body class="lf-page lf-page--flow">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- nav: same markup as /assets/v2/nav.html -->
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="/product">Product</a>
+      <a class="nav__link" href="/pricing">Pricing</a>
+      <a class="nav__link" href="/guides">Guides</a>
+      <a class="nav__link" href="/faq">FAQ</a>
+      <a class="nav__link" href="/about">About</a>
     </nav>
-    <div class="nav-cta">
-      <a href="https://app.chargeguard.net/login" class="nav-signin">Sign In</a>
-      <a href="https://app.chargeguard.net/signup" class="btn btn-primary" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start Free Trial</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://app.chargeguard.net/login">Log in</a>
+      <a class="btn btn--primary btn--sm" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_start_trial">Start a free trial</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <button type="button" class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul>
+      <div class="cta-row"><a class="btn btn--primary" href="https://app.chargeguard.net/signup" data-umami-event="cta_click" data-umami-event-cta="nav_menu_start_trial">Start a free trial</a></div>
+    </nav>
   </div>
 </header>
-<section class="section-white">
-<div class="container narrow content-page" style="padding-top:48px; padding-bottom:64px;">
-  <h1>A Quick Follow-Up</h1>
-  <p class="page-lede">Just a couple of details we still need to finish reviewing your pilot readiness.</p>
-  <form id="followup-form"></form>
-  <div id="followup-invalid-token" hidden>
-    <p class="page-lede">This link is missing its token or its questions and can't be submitted. Please use the link from the email you received.</p>
-  </div>
-</div>
-</section>
-<style>
-  .diag-question { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--slate-200); }
-  .diag-question:last-of-type { border-bottom: none; }
-  .diag-question-label { display: block; font-size: 15px; font-weight: 700; color: var(--slate-900); margin-bottom: 12px; }
-  .diag-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .diag-option { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--slate-700); cursor: pointer; font-weight: 400; }
-  .diag-option input { width: auto; }
-  .diag-manual { width: 100%; font-family: inherit; font-size: 14px; padding: 9px 12px; border: 1px solid var(--slate-200); border-radius: var(--radius-sm); color: var(--slate-900); background: var(--white); }
-  .diag-manual:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-soft); }
-  #followup-submit { margin-top: 8px; }
-  .form-status.error { color: #B42318; }
-</style>
+
+<main id="main">
+  <section class="lf-stage theme-dark lit" aria-labelledby="doc-h">
+    <div class="wrap lf-stage__grid">
+      <div class="lf-intro">
+        <p class="kicker"><b>Pilot</b> Follow-up</p>
+        <h1 id="doc-h">A quick follow-up on your pilot</h1>
+        <p class="cg-doc__lead">A couple of details we still need to finish reviewing your pilot readiness.</p>
+      </div>
+      <div class="lf-sheet" data-enter>
+        <div class="lf-progress" data-lf-progress hidden>
+          <p class="lf-progress__text"><span data-lf-done>0</span> of <span data-lf-total>0</span> answered</p>
+          <div class="lf-progress__bar" aria-hidden="true"></div>
+        </div>
+        <div class="cg-panel">
+          <form id="followup-form"></form>
+          <div id="followup-invalid-token" hidden>
+            <p class="page-lede">This link is missing its token or its questions and can't be submitted. Please use the link from the email you received.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 <script>
 (function () {
   var ALL_QUESTIONS = [{"key":"tms_eld_integration_pref","label":"If you use a TMS/ELD system, would you be open to a data integration for automatic timestamp capture (optional -- manual entry always works too)?","options":["Yes, open to integration","Prefer manual entry/CSV upload for now","We don't use a TMS/ELD","Not sure"]},{"key":"historical_records_availability","label":"Do you have historical load/detention records you'd want migrated into the pilot (e.g. past claims, rate confirmations)?","options":["Yes, readily available","Some, would need to gather them","No, happy to start fresh","Not sure"]},{"key":"primary_point_of_contact","label":"Who would be the primary point of contact for setting up and using ChargeGuard day to day?","options":["Owner/founder","Dispatcher","Office/admin staff","Not yet decided"]},{"key":"monthly_loads_in_scope","label":"Approximately how many loads would be in scope for a pilot per month?","options":["0-25","26-50","51-100","101-250","250+"]},{"key":"pilot_timeframe","label":"What is your preferred pilot start timeframe?","options":["As soon as possible","Within 2-4 weeks","Within 1-3 months","Just exploring for now"]}];
@@ -146,33 +180,45 @@
   });
 })();
 </script>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <img src="/logo-text-mark.png" alt="ChargeGuard by Qiyadon" class="footer-brand-img">
-        <p>ChargeGuard by Qiyadon -- revenue assurance for small-to-midsize US trucking carriers, from rate confirmation to reconciled payment.</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__logo" href="/"><img src="/assets/home/logo-white.png" alt="ChargeGuard by Qiyadon" width="340" height="79" loading="lazy"></a>
+        <p>Freight billing and revenue tracking for small trucking carriers. It doesn't dispatch loads.</p>
       </div>
-      <div class="footer-spacer" aria-hidden="true"></div>
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="/product">Product</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/guides">Guides</a>
-        <a href="/faq">FAQ</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-of-service">Terms of Service</a>
-        <a href="/cancellation-refund-policy">Cancellation & Refund Policy</a>
-        <a href="/ownership-statement">Ownership Statement</a>
-      </div>
+      <nav aria-labelledby="ft-product"><h2 id="ft-product">Product</h2><ul>
+        <li><a href="/product">Product</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/detention-pay-calculator">Detention pay calculator</a></li>
+        <li><a href="/diagnostic">Revenue leak diagnostic</a></li>
+        <li><a href="https://app.chargeguard.net/login">Log in</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-guides"><h2 id="ft-guides">Guides</h2><ul>
+        <li><a href="/guides">All guides</a></li>
+        <li><a href="/how-to-file-a-detention-claim">Filing a detention claim</a></li>
+        <li><a href="/how-to-avoid-detention-claim-disputes">Avoiding detention disputes</a></li>
+        <li><a href="/layover-vs-tonu-vs-lumper-fees">Layover, TONU and lumper fees</a></li>
+        <li><a href="/why-detention-terms-vary-by-broker">Why terms vary by broker</a></li>
+        <li><a href="/detention-pay-rates-owner-operators-small-fleets">Detention pay rates</a></li>
+        <li><a href="/content/why-carriers-dont-collect-detention-pay">Why detention goes uncollected</a></li>
+        <li><a href="/compare/chargeguard-vs-manual-spreadsheet-tracking">ChargeGuard and spreadsheets</a></li>
+        <li><a href="/use-case/tms-eld-integration-chargeguard">How ChargeGuard gets your data</a></li>
+      </ul></nav>
+      <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/ownership-statement">Ownership statement</a></li>
+      </ul></nav>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Qiyadon. ChargeGuard -- revenue assurance for small carriers.</span>
+    <div class="footer__legal">
+      <span>&copy; 2026 Qiyadon</span>
+      <ul>
+        <li><a href="/privacy-policy">Privacy policy</a></li>
+        <li><a href="/terms-of-service">Terms of service</a></li>
+        <li><a href="/cancellation-refund-policy">Cancellation and refunds</a></li>
+      </ul>
     </div>
   </div>
 </footer>

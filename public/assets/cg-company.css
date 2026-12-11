@@ -1,0 +1,82 @@
+/* ChargeGuard.net company group CSS (about, contact, faq, ownership statement, detention pay calculator,
+   diagnostic, 404). Loaded after /assets/cg.css. Only what those pages need beyond the kit and cg.css:
+   1. a reading page (the ownership statement, the diagnostic form): sections that grow with their text;
+   2. the existing forms (contact, calculator, diagnostic) drawn on the kit's field recipe, their markup,
+      ids, names and scripts unchanged (the kit's form.form class is left off on purpose: system.js would
+      take over the submit and switch the browser's own required check off);
+   3. the calculator's result panel and the FAQ's two-column answers. */
+
+/* 1. reading pages: one long column, declared as the exception to one section per screen */
+main > section.cg-read { height: auto; min-height: 0; }
+.cg-read .wrap { height: auto; }
+.cg-read .measure > * + * { margin-top: var(--s-4); }
+.cg-read .measure h2 { font-size: var(--t-h3); margin-top: var(--s-8); }
+.cg-read .measure h2:first-child { margin-top: 0; }
+.cg-read .measure ul { list-style: disc; padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+.cg-read .measure p, .cg-read .measure li { line-height: 1.7; }
+.cg-read .t-label { color: var(--muted); }
+
+/* 2. the existing forms on the kit's field recipe */
+.cg-form { display: grid; gap: var(--s-4); }
+.cg-form .field { font-size: var(--t-small); }
+.cg-form .field :is(input, textarea) { font-size: var(--t-body); }
+.cg-form .btn { justify-self: start; }
+.cg-form .field input:focus-visible, .cg-form .field textarea:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
+.form-status { min-height: 1.5em; font-size: var(--t-small); color: var(--ink); margin: 0; }
+.form-status:empty { min-height: 0; }
+.form-status.error { color: color-mix(in oklab, #d92d20 72%, var(--ink)); font-weight: 500; }
+.form-status.success { font-weight: 500; }
+.cg-panel { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); }
+@media (max-width: 639px) { .cg-panel { padding: var(--s-5); } .cg-form .btn { justify-self: stretch; } }
+
+/* the calculator: four fields two-up, its button, then the visitor's own estimate */
+.cg-calc .calc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); align-items: start; }
+.cg-calc .calc-form .btn { grid-column: 1 / -1; justify-self: start; }
+.cg-calc .hint { display: block; font-weight: 400; font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
+.cg-calc .field label { min-height: 2.9em; line-height: 1.45; display: flex; align-items: end; }
+@media (max-width: 639px) {
+  .cg-calc .calc-form { grid-template-columns: minmax(0, 1fr); }
+  .cg-calc .calc-form .btn { justify-self: stretch; }
+  .cg-calc .field label { min-height: 0; }
+}
+#calc-result { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.cg-result { margin-top: 0; padding-top: 0; border-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); }
+.cg-result p { margin: 0; }
+.cg-result .t-label { color: var(--muted); }
+.cg-result .cg-figure { font: 400 var(--t-h3)/1.1 var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cg-result > div { display: grid; gap: var(--s-2); align-content: start; }
+@media (max-width: 639px) { .cg-result { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } }
+
+/* the diagnostic: one question a block, its answers as 48px rows to tap */
+.diag-question { border: 0; margin: 0 0 var(--s-6); padding: 0 0 var(--s-6); border-bottom: 1px solid var(--line); min-width: 0; }
+.diag-question-label { display: block; padding: 0; font: 500 var(--t-lead)/1.4 var(--font-text); margin-bottom: var(--s-4); }
+.diag-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin-bottom: var(--s-4); }
+.diag-option { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; padding: var(--s-2) var(--s-4); border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm); background: var(--bg); font-size: var(--t-body); cursor: pointer; transition: border-color .15s, background-color .15s; }
+.diag-option:hover { border-color: var(--ink); }
+.diag-option:has(input:checked) { border-color: var(--ink); background: var(--surface); }
+.diag-option input { width: 18px; height: 18px; margin: 0; accent-color: var(--action); flex: none; }
+.diag-other { display: grid; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+.diag-manual { width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text); }
+@media (max-width: 639px) { .diag-options { grid-template-columns: minmax(0, 1fr); } }
+
+/* 3. the FAQ page: answers in two open columns under the section's heading */
+.cg-faq2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter, 24px); align-items: start; }
+.cg-faq2 > .faq > :is(.faq__item, details):first-child { padding-top: 0; }
+@media (max-width: 1023px) { .cg-faq2 { grid-template-columns: minmax(0, 1fr); } .cg-faq2 > .faq + .faq > .faq__item:first-child { padding-top: var(--s-5); } }
+.faq__item h3 { font: 500 var(--t-lead)/1.4 var(--font-text); letter-spacing: 0; }
+.cg-email { font-size: var(--t-lead); }
+
+/* the FAQ's topic list under the hero's buttons: five in-page links to the answer groups, so the thirty
+   open answers can be reached without scrolling past the others (each link a 44px tap target); the label
+   runs in the same line as the links */
+.cg-jump { margin-top: var(--s-5); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); }
+.cg-jump .t-label { color: var(--muted); margin: 0; }
+.cg-jump ul { display: contents; }
+.cg-jump li { list-style: none; }
+.cg-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline;
+  text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color var(--dur) var(--ease); }
+.cg-jump a:hover { text-decoration-color: currentColor; }
+.cg-faqsec { scroll-margin-top: var(--nav, 72px); }
+@media (max-width: 639px) { .cg-jump { margin-top: var(--s-1); gap: 0 var(--s-4); } }

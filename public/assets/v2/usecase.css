@@ -1,0 +1,11 @@
+/* ChargeGuard V2 · /use-case page overrides (fix round F2). Loaded after product.css; scoped to this page only. */
+/* The closing section is light: its lead used the dark-theme muted ink (#bcc4d2 on #f4f5f7, 1.6:1). */
+.pt-close.theme-light .lead { color: var(--paper-ink-2); }
+/* Phone tap targets: breadcrumb and inline standalone links get a 44 px hit area without moving the text. */
+@media (max-width: 760px) {
+  .dm-hero .eyebrow .link, .dm-prose p > .link { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .dm-hero .eyebrow { line-height: 2; }
+}
+
+/* V2.1 review MA2: hero breadcrumb sat on the light corner glow (2.3:1); full-strength ink plus a soft dark halo. */
+.dm-hero .eyebrow, .dm-hero .eyebrow .link { color: #fff; text-shadow: 0 0 10px rgba(10,15,28,.85), 0 1px 2px rgba(10,15,28,.9); }
