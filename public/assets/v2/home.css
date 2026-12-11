@@ -370,3 +370,62 @@ html.motion .hero .five__item { --on: 0; }
 
 /* V2.1 review fix M2: the hero clock readout must not be clipped by its 1fr column */
 .hd-clock .clock-read { min-width: 0; }
+
+/* ---------- Hero · the rig at the dock (V2.3) ----------
+   A still that tells the story on its own: a long-hood tractor and a 53 ft dry van backed
+   against Dock 14, and the driver's two taps. Desktop: a full-width band under the copy and
+   the diagram. Phones and tablets: the first thing in the hero, closer in on the tractor. */
+.hero__rig { grid-area: rig; position: relative; margin: 0; }
+.rig { display: block; width: 100%; height: auto; overflow: hidden; }
+.rig--near { display: none; }
+.rig-taps { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 8px; font-size: var(--t-label); color: var(--ink-2); }
+.rig-taps__k { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-weight: 500; color: var(--ink-3); }
+.rig-taps__k svg { width: 14px; height: 14px; flex: none; }
+.rig-tap { display: inline-flex; gap: 6px; }
+.rig-tap b { font-weight: 640; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .hero__grid { grid-template-areas: "copy stage" "rig rig" "five five"; }
+  .hero__rig { margin-top: clamp(4px, 1vh, 12px); }
+  /* sized by the screen's height so the whole rig sits on the first screen */
+  .rig--wide { width: auto; height: clamp(150px, calc(100vh - 690px), 212px); max-width: 100%; margin-left: auto; }
+  /* the taps card sits right beside the cab, so it reads as the driver's record of this stop */
+  .hero__rig { display: flex; align-items: flex-end; justify-content: flex-end; gap: clamp(14px, 1.6vw, 24px); }
+  .rig--wide { order: 2; flex: 0 1 auto; min-width: 0; margin-left: 0; }
+  .rig-taps { order: 1; flex: none; display: grid; gap: 4px; margin: 0 0 clamp(36px, 5vh, 60px); padding: 10px 14px 11px; border-radius: var(--radius); background: rgba(13, 19, 34, .82); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .rig-tap { justify-content: space-between; gap: 18px; }
+}
+@media (max-width: 1023px) {
+  /* phones and tablets: the rig opens the hero; the driver's taps follow the copy, just before the five numbers */
+  .hero__grid { grid-template-areas: "rig" "copy" "taps" "five" "stage"; }
+  .hero__rig { display: contents; }
+  .hero__rig .rig { grid-area: rig; margin-bottom: -6px; }
+  .rig-taps { grid-area: taps; margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .rig-taps { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 14px; }
+  .rig-taps__k { grid-column: 1 / -1; }
+  .rig--wide { display: none; }
+  /* phones: the whole rig and Dock 14, edge to edge, so the first screen reads as a truck at a dock */
+  .rig--near { display: block; margin-inline: calc(-1 * var(--pad)); width: calc(100% + 2 * var(--pad)); max-width: none; }
+}
+/* Shorter laptop screens (768 – 899 px tall): tighten the hero so the whole rig stays on the first screen */
+@media (min-width: 1024px) and (max-height: 899px) {
+  .hero { padding-top: clamp(16px, 2.4vh, 28px); }
+  .hero .t-display { font-size: min(clamp(2.5rem, 1.45rem + 3.3vw, 4.125rem), 7.4vh); }
+  .hero__copy { gap: 16px; }
+  .hero__stage { zoom: .9; }
+  .rig--wide { height: clamp(128px, calc(100vh - 618px), 212px); }
+}
+/* Small laptops and tablets in landscape (1024 – 1279 px): the rig leads the hero, above the copy */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__grid { grid-template-areas: "rig rig" "copy stage" "five five"; }
+  .hero__rig { margin: 0 0 clamp(12px, 2vh, 24px); }
+  .rig--wide { height: clamp(96px, 14vh, 150px); }
+  .rig-taps { margin-bottom: 6px; }
+}
+/* Desktop motion: Departed arrives when the dock clock reaches 12:45 PM */
+/* only while the desktop sequence owns the hero; a page that ran the phone sequence never hides it (rotation-safe) */
+@media (min-width: 1024px) { html.motion .hero:not(.rig-phone) .rig-tap[data-tap="out"] { opacity: 0; } }
+/* Below 1024 px the taps line is a plain record: Departed always shows, even if a desktop sequence
+   paused part-way before the screen was rotated or resized (overrides GSAP's inline state). */
+@media (max-width: 1023px) { .rig-tap[data-tap="out"] { opacity: 1 !important; visibility: visible !important; } }

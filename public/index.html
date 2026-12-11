@@ -45,10 +45,10 @@
       "highPrice": "149",
       "offerCount": "4",
       "offers": [
-        { "@type": "Offer", "name": "Starter", "price": "17", "priceCurrency": "USD", "description": "1-5 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months." },
-        { "@type": "Offer", "name": "Small Fleet", "price": "39", "priceCurrency": "USD", "description": "6-15 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months." },
-        { "@type": "Offer", "name": "Growth", "price": "79", "priceCurrency": "USD", "description": "16-50 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months." },
-        { "@type": "Offer", "name": "Scale", "price": "149", "priceCurrency": "USD", "description": "51-150 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months." }
+        { "@type": "Offer", "name": "Starter", "price": "17", "priceCurrency": "USD", "description": "1-5 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months from the date the paid subscription starts." },
+        { "@type": "Offer", "name": "Small Fleet", "price": "39", "priceCurrency": "USD", "description": "6-15 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months from the date the paid subscription starts." },
+        { "@type": "Offer", "name": "Growth", "price": "79", "priceCurrency": "USD", "description": "16-50 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months from the date the paid subscription starts." },
+        { "@type": "Offer", "name": "Scale", "price": "149", "priceCurrency": "USD", "description": "51-150 trucks, billed monthly, month-to-month, no contract, Founding Pricing locked for 12 months from the date the paid subscription starts." }
       ]
     }
   }
@@ -60,7 +60,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "What does ChargeGuard actually do?", "acceptedAnswer": { "@type": "Answer", "text": "ChargeGuard reads your rate confirmation to determine what a load should pay, captures what actually happened at each stop (including detention, layover, TONU, and lumper evidence), builds the complete freight and accessorial invoice, tracks what was paid, and flags what's still missing -- including short pays." } },
       { "@type": "Question", "name": "Does ChargeGuard dispatch loads or manage my fleet?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard doesn't dispatch loads or manage your fleet. It focuses on the money: making sure what a load earned is correctly identified, billed, and accounted for. Keep the tools you already use for dispatch." } },
-      { "@type": "Question", "name": "How much does ChargeGuard cost?", "acceptedAnswer": { "@type": "Answer", "text": "ChargeGuard is priced in tiered monthly subscriptions based on fleet size, under Founding Pricing: $17/month for 1-5 trucks, $39/month for 6-15 trucks, $79/month for 16-50 trucks, and $149/month for 51-150 trucks. Fleets of 151+ trucks are custom/contact pricing. Founding Pricing locks in your rate for your first 12 paid months." } },
+      { "@type": "Question", "name": "How much does ChargeGuard cost?", "acceptedAnswer": { "@type": "Answer", "text": "ChargeGuard is priced in tiered monthly subscriptions based on fleet size, under Founding Pricing: $17/month for 1-5 trucks, $39/month for 6-15 trucks, $79/month for 16-50 trucks, and $149/month for 51-150 trucks. Fleets of 151+ trucks are custom/contact pricing. Your founding price is locked for 12 months from the date your paid subscription starts." } },
       { "@type": "Question", "name": "Do I need to connect other software to use it?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard works from an uploaded or photographed rate confirmation, the driver app, and manual entry -- nothing else to install or connect." } },
       { "@type": "Question", "name": "Can ChargeGuard catch a short pay?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. When a broker pays less than the invoice, ChargeGuard shows the amount still owed and finds the short pay, and you can open a recovery case from it so it doesn't silently disappear." } },
       { "@type": "Question", "name": "Is there a contract or commitment period?", "acceptedAnswer": { "@type": "Answer", "text": "No. ChargeGuard operates month-to-month with no long-term contract. You can cancel at any time." } }
@@ -94,17 +94,143 @@
 })(document, window);
 </script>
 <link rel="stylesheet" href="/assets/v2/cg2.css">
-<link rel="stylesheet" href="/assets/v2/home.css">
+<link rel="stylesheet" href="/assets/v2/home.css?v=20261212">
 <script defer src="https://analytics.chargeguard.net/script.js" data-website-id="e1aefa57-5c62-4101-aeff-b0b69da52fd2" data-domains="chargeguard.net"></script>
 <script defer src="/assets/utm-signup-passthrough.js"></script>
 <script defer src="/assets/vendor/gsap.min.js"></script>
 <script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="/assets/v2/cg2.js"></script>
-<script defer src="/assets/v2/home.js"></script>
+<script defer src="/assets/v2/home.js?v=20261212"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
+    <!-- The rig at the dock (hero): a long-hood sleeper tractor and a 53 ft dry van backed against Dock 14. Drawn to scale, 1 unit = 1.2 in. -->
+    <linearGradient id="rg-cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4558"/><stop offset=".55" stop-color="#232b3b"/><stop offset="1" stop-color="#171d29"/>
+    </linearGradient>
+    <linearGradient id="rg-van" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b6578"/><stop offset=".5" stop-color="#454f62"/><stop offset="1" stop-color="#353e4f"/>
+    </linearGradient>
+    <linearGradient id="rg-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6ebf2"/><stop offset=".5" stop-color="#8d97a8"/><stop offset="1" stop-color="#c7ced9"/>
+    </linearGradient>
+    <linearGradient id="rg-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c5a72"/><stop offset="1" stop-color="#121826"/>
+    </linearGradient>
+    <linearGradient id="rg-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2232"/><stop offset="1" stop-color="#252e40"/>
+    </linearGradient>
+    <radialGradient id="rg-lamp" cx=".5" cy="0" r="1">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
+    </radialGradient>
+    <g id="rg-wheel">
+      <circle r="17" fill="#0c1018"/>
+      <circle r="17" fill="none" stroke="#2a3243" stroke-width="1.2"/>
+      <circle r="10" fill="url(#rg-chrome)"/>
+      <circle r="5.5" fill="#59647a"/>
+      <circle r="2.2" fill="#d5dbe5"/>
+    </g>
+  
+    <g id="rig-ground">
+  <rect x="-12" y="140" width="932" height="12" fill="#0d1220"/>
+  <line x1="-12" y1="140" x2="920" y2="140" stroke="#2b3448" stroke-width="1"/>
+
+  </g>
+    <!-- the dock building, seen from the side: the trailer is backed against its wall -->
+  <g id="rig-dock">
+    <rect x="772" y="-62" width="148" height="202" fill="url(#rg-wall)"/>
+    <rect x="772" y="-66" width="148" height="5" fill="#303a4e"/>
+    <g stroke="#283146" stroke-width="1"><line x1="796" y1="-60" x2="796" y2="98"/><line x1="820" y1="-60" x2="820" y2="98"/><line x1="844" y1="-60" x2="844" y2="98"/><line x1="868" y1="-60" x2="868" y2="98"/><line x1="892" y1="-60" x2="892" y2="98"/></g>
+    <rect x="772" y="98" width="148" height="42" fill="#283041"/>
+    <line x1="772" y1="98" x2="920" y2="98" stroke="#3b4559" stroke-width="2"/>
+    <!-- wall light -->
+    <rect x="772" y="-44" width="4" height="10" fill="#56627a"/>
+    <path d="M772 -40 h-10 v-5 h10" fill="#56627a"/>
+    <rect class="rig-lamp" x="760" y="-38" width="12" height="4" rx="1.5" fill="#fff1cc"/>
+    <rect x="812" y="-40" width="58" height="20" rx="2" fill="#0f1420" stroke="#3b4559"/>
+    <text x="841" y="-26" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1" fill="#c9d0dc">DOCK 14</text>
+  </g>
+
+  
+    <!-- the trailer: 53 ft dry van, deck at 4 ft, 13 ft 6 in overall -->
+  <g id="rig-van">
+    <rect x="236" y="4" width="534" height="96" rx="2.5" fill="url(#rg-van)"/>
+    <rect x="236" y="4" width="532" height="4" fill="#7b869a"/>
+    <rect x="236" y="94" width="532" height="6" fill="#2b3343"/>
+    <g stroke="#3b4456" stroke-width="1">
+      <line x1="276" y1="9" x2="276" y2="93"/><line x1="320" y1="9" x2="320" y2="93"/><line x1="364" y1="9" x2="364" y2="93"/><line x1="408" y1="9" x2="408" y2="93"/><line x1="452" y1="9" x2="452" y2="93"/><line x1="496" y1="9" x2="496" y2="93"/><line x1="540" y1="9" x2="540" y2="93"/><line x1="584" y1="9" x2="584" y2="93"/><line x1="628" y1="9" x2="628" y2="93"/><line x1="672" y1="9" x2="672" y2="93"/><line x1="716" y1="9" x2="716" y2="93"/>
+    </g>
+    <!-- conspicuity tape (red and white, as required on US trailers) -->
+    <line x1="246" y1="96.5" x2="756" y2="96.5" stroke="#e8ecf2" stroke-width="2.4" stroke-dasharray="12 12"/>
+    <line x1="258" y1="96.5" x2="756" y2="96.5" stroke="#e5202b" stroke-width="2.4" stroke-dasharray="12 12"/>
+    <rect x="240" y="88" width="4" height="4" rx="1" fill="#f0b44c"/>
+    <rect x="500" y="88" width="4" height="4" rx="1" fill="#f0b44c"/>
+    <rect x="758" y="86" width="5" height="6" rx="1" fill="#e5202b"/>
+    <!-- landing gear (raised), side skirt, sliding tandem, rear guard -->
+    <rect x="326" y="100" width="5" height="32" fill="#59647a"/><rect x="322" y="131" width="13" height="3" fill="#59647a"/>
+    <path d="M380 100 h270 v24 h-262 z" fill="#1a2030"/>
+    <rect x="676" y="100" width="88" height="7" fill="#232a39"/>
+    <rect x="752" y="107" width="5" height="15" fill="#3a4355"/><rect x="742" y="118" width="24" height="4" fill="#59647a"/>
+    <use href="#rg-wheel" x="698" y="123"/>
+    <use href="#rg-wheel" x="740" y="123"/>
+  </g>
+
+  
+    <g id="rig-shelter">
+    <!-- dock shelter: padded hood over the trailer's rear, side pad pressed against it -->
+    <path d="M746 -18 h26 v16 h-24 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 2 -4z" fill="#07090e"/>
+    <rect x="758" y="-4" width="14" height="102" rx="2" fill="#07090e"/>
+    <!-- dock bumpers at floor height -->
+    <rect x="764" y="96" width="8" height="14" rx="1" fill="#05070b"/>
+  </g>
+
+  
+    <!-- the tractor: long-hood sleeper, facing left -->
+  <g id="rig-tractor">
+    <!-- frame, fifth wheel, tanks -->
+    <rect x="44" y="102" width="276" height="9" fill="#11161f"/>
+    <rect x="244" y="97" width="44" height="5" rx="1" fill="#2d3546"/>
+    <g class="rig-body">
+      <!-- exhaust stack -->
+      <rect x="226" y="-8" width="5.5" height="104" rx="2" fill="url(#rg-chrome)"/>
+      <!-- cab + sleeper -->
+      <path d="M126 102 L126 66 L144 36 C150 30 158 26 168 22 L188 10 C192 8 196 7 200 7 L218 7 C221 7 223 9 223 12 L223 102 Z" fill="url(#rg-cab)"/>
+      <path d="M144 36 C150 30 158 26 168 22 L188 10 C192 8 196 7 200 7 L218 7" fill="none" stroke="#7f8ba1" stroke-width="1.2" opacity=".7"/>
+      <!-- hood with grille face -->
+      <path d="M44 100 L44 77 C44 74 46 72 49 71.5 L120 64 L128 66 L128 102 Z" fill="url(#rg-cab)"/>
+      <path d="M49 71.5 L120 64" stroke="#8d99ae" stroke-width="1.2" opacity=".8"/>
+      <rect x="40" y="73" width="6" height="27" rx="1.5" fill="url(#rg-chrome)"/>
+      <!-- brand-red pinstripe -->
+      <path d="M48 86 L222 84" stroke="#e5202b" stroke-width="2"/>
+      <!-- front wheel arch -->
+      <path d="M52 103 A23 23 0 0 1 98 103 Z" fill="#0b0f17"/>
+      <!-- windshield edge, door, side window -->
+      <path d="M128 65 L145 37 L149 38 L132 66 Z" fill="url(#rg-glass)"/>
+      <path d="M134 66 L148 42 L170 40 L170 66 Z" fill="url(#rg-glass)"/>
+      <path d="M133 68 L171 68 L171 100 L133 100" fill="none" stroke="#11161f" stroke-width="1.4"/>
+      <rect x="160" y="74" width="7" height="2" rx="1" fill="#8d97a8"/>
+      <!-- sleeper side window -->
+      <rect x="196" y="26" width="16" height="9" rx="2" fill="url(#rg-glass)"/>
+      <!-- headlight, roof marker lights -->
+      <rect x="45" y="78" width="9" height="6" rx="2" fill="#f6efd9"/>
+      <circle cx="150" cy="33" r="1.4" fill="#f0b44c"/><circle cx="156" cy="29" r="1.4" fill="#f0b44c"/><circle cx="162" cy="25.5" r="1.4" fill="#f0b44c"/>
+      <!-- mirror -->
+      <rect x="128" y="46" width="2" height="20" fill="#59647a"/>
+      <rect x="120" y="44" width="7" height="17" rx="1.5" fill="#1a2030" stroke="#59647a" stroke-width="1"/>
+      <!-- fuel tank, step, battery box -->
+      <rect x="104" y="100" width="64" height="20" rx="10" fill="url(#rg-chrome)"/>
+      <rect x="172" y="102" width="48" height="16" rx="2" fill="#2a3242"/>
+      <!-- bumper -->
+      <rect x="32" y="99" width="13" height="12" rx="2" fill="url(#rg-chrome)"/>
+    </g>
+    <!-- mud flap -->
+    <rect x="318" y="108" width="4" height="27" fill="#0a0d14"/>
+    <use href="#rg-wheel" x="75" y="123"/>
+    <use href="#rg-wheel" x="258" y="123"/>
+    <use href="#rg-wheel" x="298" y="123"/>
+  </g>
+
     <radialGradient id="cg-face" cx="30%" cy="24%" r="85%">
       <stop offset="0" stop-color="#2b3449"/><stop offset=".55" stop-color="#171d2c"/><stop offset="1" stop-color="#0f1421"/>
     </radialGradient>
@@ -179,7 +305,7 @@
     <figure class="hero__stage" id="hero-dgm" aria-labelledby="hero-dgm-cap">
       <figcaption class="hero__stage-bar">
         <span class="dtag">Workflow diagram · not an app screen</span>
-        <span class="sr-only" id="hero-dgm-cap">Diagram of one load's record. The broker contract's terms, 2 hours free and then $65 an hour, are confirmed by you. The rate con gives a linehaul of $1,850 and a fuel surcharge of $375. The driver taps arrival at 9:12 AM and departure at 12:45 PM, so after 2 hours free there is 1 hour 33 minutes of detention: $100.75. The invoice totals $2,325.75. A payment of $2,225.00 is matched to the load, a suggested match you confirm, and $100.75 shows as still owing.</span>
+        <span class="sr-only" id="hero-dgm-cap">Illustration: a tractor with a 53-foot dry van backed against Dock 14 at the receiver; the driver taps Arrived at 9:12 AM and Departed at 12:45 PM on their phone. Diagram of one load's record. The broker contract's terms, 2 hours free and then $65 an hour, are confirmed by you. The rate con gives a linehaul of $1,850 and a fuel surcharge of $375. The driver taps arrival at 9:12 AM and departure at 12:45 PM, so after 2 hours free there is 1 hour 33 minutes of detention: $100.75. The invoice totals $2,325.75. A payment of $2,225.00 is matched to the load, a suggested match you confirm, and $100.75 shows as still owing.</span>
         <span class="player" data-player hidden>
           <button type="button" class="ctl" data-ctl="pause" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span>Pause</span></button>
           <button type="button" class="ctl" data-ctl="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Replay</span></button>
@@ -243,6 +369,16 @@
           </div>
           <p class="flag" data-b="flag"><svg aria-hidden="true"><use href="#i-flag"/></svg>Short pay found<span class="num">$100.75</span></p>
         </section>
+      </div>
+    </figure>
+
+    <figure class="hero__rig" aria-hidden="true">
+      <svg class="rig rig--wide" viewBox="-12 -46 932 198" preserveAspectRatio="xMidYMax meet" focusable="false"><use href="#rig-ground"/><use href="#rig-dock"/><use class="rig-van" href="#rig-van"/><use href="#rig-shelter"/><use class="rig-tractor" href="#rig-tractor"/></svg>
+      <svg class="rig rig--near" viewBox="20 -46 900 198" preserveAspectRatio="xMinYMax meet" focusable="false"><use href="#rig-ground"/><use href="#rig-dock"/><use class="rig-van" href="#rig-van"/><use href="#rig-shelter"/><use class="rig-tractor" href="#rig-tractor"/></svg>
+      <div class="rig-taps">
+        <p class="rig-taps__k"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="12" r=".9" fill="currentColor"/></svg>Driver&rsquo;s taps</p>
+        <p class="rig-tap" data-tap="in"><span>Arrived</span><b>9:12 AM</b></p>
+        <p class="rig-tap" data-tap="out"><span>Departed</span><b>12:45 PM</b></p>
       </div>
     </figure>
 
@@ -726,7 +862,7 @@
   </div>
 
   <div class="wrap close__more">
-    <p class="close__plans-h"><b>Plans by fleet size</b> · month to month, cancel any time, founding price locked for your first 12 paid months</p>
+    <p class="close__plans-h"><b>Plans by fleet size</b> · month to month, cancel any time, founding price locked for 12 months from the date your paid subscription starts</p>
     <ul class="close__plans">
       <li><span>Starter</span><small>1–5 trucks</small><b class="num">$17</b></li>
       <li><span>Small Fleet</span><small>6–15 trucks</small><b class="num">$39</b></li>

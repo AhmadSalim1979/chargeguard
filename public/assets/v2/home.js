@@ -87,6 +87,11 @@
   qa('[data-five] [data-n]').forEach(function (li) { fiveItems[li.getAttribute('data-n')] = li; });
   var setHeroClock = dockClock(clockBox);
   var hPills = pills(ledger);
+  // The rig at the dock (V2.3): it settles on its suspension as the sequence starts; the
+  // driver's Departed tap appears when the dock clock reaches 12:45 PM. Nothing here suggests
+  // GPS or automatic arrival: the times come from the driver's two taps.
+  var rigTractor = qa('.hero__rig .rig-tractor'), rigVan = qa('.hero__rig .rig-van');
+  var tapOut = q('.hero__rig [data-tap="out"]'), dockClockFace = q('.clock', clockBox);
   var fly = d.createElement('div'); fly.className = 'fly'; fly.setAttribute('aria-hidden', 'true'); hero.appendChild(fly);
   var isDesk = function () { return w.matchMedia('(min-width: 1024px)').matches; };
   var mark = function (tl, n, at) { tl.call(function () { fiveItems[n].style.setProperty('--on', '1'); }, null, at); };
@@ -123,6 +128,11 @@
     gsap.set([hPills.invoiced, hPills.short], { autoAlpha: 0 });
     gsap.set(hPills.building, { autoAlpha: 1 });
     gsap.set(flag, { autoAlpha: 0, y: 8 });
+    if (desk) { gsap.set(rigTractor, { y: -3 }); gsap.set(rigVan, { y: -1.5 }); gsap.set(tapOut, { autoAlpha: 0 }); }
+  }
+  function settle(tl, at) {
+    tl.to(rigTractor, { y: 0, duration: 1.1, ease: 'power2.out' }, at)
+      .to(rigVan, { y: 0, duration: 0.9, ease: 'power2.out' }, at + 0.1);
   }
   var docIn = { autoAlpha: 1, y: 0, z: 0, filter: 'blur(0px)', duration: 0.8, ease: OUT };
 
@@ -133,6 +143,8 @@
     var cLh = chip(q('[data-hl="lh"]', ratecon), row('lh'), '$1,850.00');
     var cFsc = chip(q('[data-hl="fsc"]', ratecon), row('fsc'), '$375.00');
     var tl = gsap.timeline({ paused: true });
+    // Beat 0 · the rig is already at the dock; it settles on its suspension (0 – 1.2 s)
+    settle(tl, 0);
     // Beat 1 · the contract arrives; its terms lock on and you confirm them (0.2 – 2.3 s)
     tl.to(contract, docIn, 0.2)
       .to(qa('.hl', contract), { autoAlpha: 1, scale: 1, duration: 0.4, stagger: 0.12, ease: OUT }, 0.85)
@@ -147,8 +159,11 @@
     fill(tl, row('lh'), 3.3); fill(tl, row('fsc'), 3.42);
     mark(tl, 'contracted', 3.5);
     // Beat 3 · the dock clock: free time runs out, then detention by the minute (3.7 – 6.7 s)
-    tl.to(clockBox, { autoAlpha: 1, y: 0, duration: 0.5, ease: OUT }, 3.7);
+    tl.to(clockBox, { autoAlpha: 1, y: 0, duration: 0.5, ease: OUT }, 3.7)
+      .to(dockClockFace, { scale: 1.07, duration: 0.3, ease: OUT, transformOrigin: '50% 50%' }, 4.0)
+      .to(dockClockFace, { scale: 1, duration: 0.45, ease: INOUT }, 4.3);
     sweep(tl, setHeroClock, 4.15, 1.05, 1.4);
+    tl.to(tapOut, { autoAlpha: 1, duration: 0.4, ease: OUT }, 6.6);
     fill(tl, row('det'), 6.65);
     mark(tl, 'earned', 6.7);
     // Beat 4 · the record becomes the invoice (6.9 – 7.4 s)
@@ -166,6 +181,7 @@
   }
   function heroPhone() {
     heroInitial(false);
+    var heroSection = hero.closest('.hero'); if (heroSection) heroSection.classList.add('rig-phone');
     var tl = gsap.timeline({ paused: true });
     // Phones, about 3 s in all. Each ledger figure fills the moment its source is read, so no
     // money field waits empty while something else animates.
@@ -201,7 +217,8 @@
   });
   function startHero(play) {
     if (heroTl) heroTl.kill();
-    gsap.set(qa('.v, .ph', ledger).concat([flag, stamp, clockBox, contract, ratecon], qa('.hl', hd)), { clearProps: 'all' });
+    gsap.set(qa('.v, .ph', ledger).concat([flag, stamp, clockBox, contract, ratecon, tapOut, dockClockFace], qa('.hl', hd)), { clearProps: 'all' });
+    gsap.set(rigTractor.concat(rigVan), { clearProps: 'transform' });
     heroTl = heroDesktop ? heroDesk() : heroPhone();
     heroTl.timeScale(1);
     heroTl.eventCallback('onComplete', function () { player.finish(); });
@@ -236,7 +253,12 @@
   Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
     if (stilled) return;
     startHero(false);
-    if (!heroDesktop) phoneGuard();
+    if (!heroDesktop) {
+      phoneGuard();
+      // Phones: the rig sits at the top of the hero, so it settles on load, once (about 1 s).
+      gsap.fromTo(rigTractor, { y: -3 }, { y: 0, duration: 1.1, ease: 'power2.out', delay: 0.15 });
+      gsap.fromTo(rigVan, { y: -1.5 }, { y: 0, duration: 0.9, ease: 'power2.out', delay: 0.25 });
+    }
     CG2.onView(hd, {
       // Phones: start as soon as the documents are on screen (the old 75 % gate started the
       // sequence only when the ledger was half-way up the screen, so it was seen empty).
