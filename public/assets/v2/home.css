@@ -259,8 +259,9 @@ html.motion .close__fig.is-pre .close__new { transform: translateY(105%); opacit
 }
 
 /* ---------- Motion start states (only with html.motion; home.js takes over at once) ---------- */
-html.motion .hd [data-b="contract"], html.motion .hd [data-b="ratecon"], html.motion .hd [data-b="clock"],
-html.motion .hd [data-b="stamp"], html.motion .hd [data-b="flag"], html.motion .hd .hl { opacity: 0; }
+/* V2.4: the documents are visible from the opening frame. The clock waits only until home.js has set it to
+   9:12 AM (its HTML holds the final 12:45 PM state for reduced motion and no-JS), so it never flashes the end. */
+html.motion .hd [data-b="clock"], html.motion .hd [data-b="stamp"], html.motion .hd [data-b="flag"], html.motion .hd .hl { opacity: 0; }
 html.motion .hd .cell .v { opacity: 0; }
 html.motion .hd .cell .ph { visibility: visible; }
 html.motion .hd .ledger__state > .pill { opacity: 0; }
@@ -293,7 +294,7 @@ html.motion .hero .five__item { --on: 0; }
 /* Phones: the hero diagram's documents and clock are visible from the start (home.js only adds the
    reading marks and fills the ledger), so there is no blank block waiting to fade in. */
 @media (max-width: 1023px) {
-  html.motion .hd [data-b="contract"], html.motion .hd [data-b="ratecon"], html.motion .hd [data-b="clock"] { opacity: 1; }
+  html.motion .hd [data-b="contract"], html.motion .hd [data-b="ratecon"] { opacity: 1; }
 }
 @media (max-width: 640px) {
   /* Readability: secondary text ≥ 14 px, labels ≥ 13 px. Spacing is taken back elsewhere so the
@@ -429,3 +430,8 @@ html.motion .hero .five__item { --on: 0; }
 /* Below 1024 px the taps line is a plain record: Departed always shows, even if a desktop sequence
    paused part-way before the screen was rotated or resized (overrides GSAP's inline state). */
 @media (max-width: 1023px) { .rig-tap[data-tap="out"] { opacity: 1 !important; visibility: visible !important; } }
+/* V2.4: very narrow phones (under 360 px) — the hero buttons may wrap, so the copy column keeps its width */
+@media (max-width: 359px) {
+  .hero__copy { min-width: 0; }
+  .hero__copy .cta-row .btn { white-space: normal; text-align: center; padding-inline: 14px; }
+}

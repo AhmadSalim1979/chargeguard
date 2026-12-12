@@ -86,6 +86,9 @@
   var fiveItems = {};
   qa('[data-five] [data-n]').forEach(function (li) { fiveItems[li.getAttribute('data-n')] = li; });
   var setHeroClock = dockClock(clockBox);
+  // Opening frame (V2.4): set the dock clock to 9:12 AM and show it as soon as this script runs, before
+  // the font wait below; CSS keeps it hidden until now so its final 12:45 PM state never flashes.
+  if (d.documentElement.classList.contains('motion')) { setHeroClock(0); clockBox.style.opacity = '1'; clockBox.style.visibility = 'visible'; }
   var hPills = pills(ledger);
   // The rig at the dock (V2.3): it settles on its suspension as the sequence starts; the
   // driver's Departed tap appears when the dock clock reaches 12:45 PM. Nothing here suggests
@@ -115,14 +118,15 @@
     var tiltC = desk ? { rotationY: 6, rotation: -1.6 } : { rotation: -1.2 };
     var tiltR = desk ? { rotationY: 6, rotation: 1.2 } : { rotation: 1.2 };
     gsap.set([contract, ratecon], { transformPerspective: 1400, transformOrigin: desk ? '100% 50%' : '50% 50%' });
-    // Phones: the documents and the clock are there from the start (no blank space waiting to fade in);
-    // only the reading marks, the stamp and the ledger's figures arrive, each as its source is read.
-    var hidden = desk ? { autoAlpha: 0, y: 26, z: -120, filter: 'blur(8px)' } : { autoAlpha: 1 };
+    // The documents and the clock are there from the opening frame on every screen (V2.4), so a still
+    // shows where the numbers come from; only the reading marks, the stamp and the ledger's figures
+    // arrive, each as its source is read.
+    var hidden = { autoAlpha: 1, y: 0, z: 0, filter: 'none' };
     gsap.set(contract, Object.assign({}, hidden, tiltC));
     gsap.set(ratecon, Object.assign({}, hidden, tiltR));
     gsap.set(qa('.hl', hd), { autoAlpha: 0, scale: 1.3 });
     gsap.set(stamp, { autoAlpha: 0, scale: 0.9 });
-    gsap.set(clockBox, desk ? { autoAlpha: 0, y: 14 } : { autoAlpha: 1 });
+    gsap.set(clockBox, { autoAlpha: 1, y: 0 });
     setHeroClock(0);
     resetCells(ledger);
     gsap.set([hPills.invoiced, hPills.short], { autoAlpha: 0 });
@@ -134,7 +138,9 @@
     tl.to(rigTractor, { y: 0, duration: 1.1, ease: 'power2.out' }, at)
       .to(rigVan, { y: 0, duration: 0.9, ease: 'power2.out' }, at + 0.1);
   }
-  var docIn = { autoAlpha: 1, y: 0, z: 0, filter: 'blur(0px)', duration: 0.8, ease: OUT };
+  // A document being read lifts slightly towards you, then settles back once its figures are in the record.
+  var readUp = { y: -8, z: 30, duration: 0.5, ease: OUT };
+  var readDown = { y: 0, z: 0, duration: 0.6, ease: INOUT };
 
   function heroDesk() {
     heroInitial(true);
@@ -146,21 +152,20 @@
     // Beat 0 · the rig is already at the dock; it settles on its suspension (0 – 1.2 s)
     settle(tl, 0);
     // Beat 1 · the contract arrives; its terms lock on and you confirm them (0.2 – 2.3 s)
-    tl.to(contract, docIn, 0.2)
+    tl.to(contract, readUp, 0.2).to(contract, readDown, 2.0)
       .to(qa('.hl', contract), { autoAlpha: 1, scale: 1, duration: 0.4, stagger: 0.12, ease: OUT }, 0.85)
       .to(stamp, { autoAlpha: 1, scale: 1, duration: 0.4, ease: OUT }, 1.3);
     flyChip(tl, cTerms, 1.5);
     fill(tl, row('terms'), 2.05);
     // Beat 2 · the rate con gives linehaul and fuel; the load is contracted (1.9 – 3.8 s)
-    tl.to(ratecon, docIn, 1.9)
+    tl.to(ratecon, readUp, 1.9).to(ratecon, readDown, 3.5)
       .to(qa('.hl', ratecon), { autoAlpha: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: OUT }, 2.5);
     flyChip(tl, cLh, 2.75);
     flyChip(tl, cFsc, 2.9);
     fill(tl, row('lh'), 3.3); fill(tl, row('fsc'), 3.42);
     mark(tl, 'contracted', 3.5);
     // Beat 3 · the dock clock: free time runs out, then detention by the minute (3.7 – 6.7 s)
-    tl.to(clockBox, { autoAlpha: 1, y: 0, duration: 0.5, ease: OUT }, 3.7)
-      .to(dockClockFace, { scale: 1.07, duration: 0.3, ease: OUT, transformOrigin: '50% 50%' }, 4.0)
+    tl.to(dockClockFace, { scale: 1.07, duration: 0.3, ease: OUT, transformOrigin: '50% 50%' }, 4.0)
       .to(dockClockFace, { scale: 1, duration: 0.45, ease: INOUT }, 4.3);
     sweep(tl, setHeroClock, 4.15, 1.05, 1.4);
     tl.to(tapOut, { autoAlpha: 1, duration: 0.4, ease: OUT }, 6.6);
