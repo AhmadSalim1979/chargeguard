@@ -199,7 +199,7 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 @supports (backdrop-filter: blur(10px)) { .nav::before { backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); } }
 .nav__bar { display: flex; align-items: center; gap: 28px; height: var(--nav-h); }
 .nav__logo { display: inline-flex; flex: none; border-radius: 6px; }
-.nav__logo img { width: 150px; height: auto; }
+.nav__logo img { width: 172px; height: auto; }
 .nav__links { display: flex; align-items: center; gap: 4px; }
 .nav__link {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px;
@@ -222,7 +222,7 @@ ul[class], ol[class] { list-style: none; padding: 0; }
   .nav__links, .nav__actions .nav__link { display: none; }
   .nav__toggle { display: inline-flex; }
   .nav__actions { gap: 4px; }
-  .nav__logo img { width: 128px; }
+  .nav__logo img { width: 148px; }
   .nav__logo { align-items: center; min-height: 44px; }
   .nav .btn--sm { min-height: 44px; padding: 0 14px; font-size: .875rem; }
   .nav-sheet {
@@ -239,12 +239,12 @@ ul[class], ol[class] { list-style: none; padding: 0; }
   .nav-sheet .btn { width: 100%; min-height: 52px; }
   html.nav-open { overflow: hidden; }
 }
-@media (max-width: 380px) { .nav__bar { gap: 10px; } .nav__logo img { width: 104px; } .nav .btn--sm { padding: 0 10px; font-size: .875rem; letter-spacing: -.005em; } }
+@media (max-width: 380px) { .nav__bar { gap: 10px; } .nav__logo img { width: 116px; } .nav .btn--sm { padding: 0 10px; font-size: .875rem; letter-spacing: -.005em; } }
 
 /* 9 · Footer */
 .footer { background: #070b15; color: var(--ink-2); padding-block: clamp(56px, 7vw, 88px) 32px; border-top: 1px solid var(--line); font-size: var(--t-small); }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 3fr)); gap: 40px 32px; }
-.footer__brand img { width: 150px; height: auto; }
+.footer__brand img { width: 172px; height: auto; }
 .footer__brand p { margin-top: var(--s-4); max-width: 22rem; color: var(--ink-3); }
 .footer h2 { font-family: var(--mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0; color: var(--ink-3); margin-bottom: var(--s-3); }
 .footer ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
